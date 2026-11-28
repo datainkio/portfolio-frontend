@@ -3,7 +3,7 @@ title: Accessibility
 description: "Colour contrast of the palette on the site's paper and ground, and how the choreography honours reduced motion."
 type: reference
 ---
-
+# Accessibility
 ## Colour contrast
 
 Every colour's contrast ratio is worked out from the theme's hex values
