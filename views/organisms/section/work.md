@@ -44,6 +44,10 @@ There is no separate toggle button (the `directional-toggle` atom was removed). 
 | `statistics`    | array   | Featured statistics (`cms.featuredStatistics`: `label`, `value`, `description`). Rendered through the stats molecule as a `<dl aria-label="Impact">` grid on the graph-paper background, framed by the print marks molecule (margin, bleed and trim marks only, in `neutral-400`, on a positioned wrapper `<div>` because a `<dl>` can't hold the marks), between the body copy and the project list: two columns, four from `md`, each item reading value, label, description. Empty or missing renders nothing. Outside the `<header>`, so the header pin does not carry it. |
 | `groupProjects` | boolean | Read but not used.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
+## View all link
+
+After the project list the section renders a `<footer>` holding one link, "View all work", to the work landing page (`/work/`, `ia/projects.md`). The homepage passes only featured projects, so this link is the route to the full list. It is built with the `cta` atom and styled like the card CTA (serif, italic, trailing arrow). It has no `data-projects-el` attribute, so `Work.js` does not animate it.
+
 ## Relationships
 
 - Imports:

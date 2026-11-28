@@ -4,6 +4,7 @@
   {% import "molecules/section/industry-section.njk" as IndustrySection %}
   {% import "molecules/stats/stats.njk" as Statistics %}
   {% import "molecules/printmarks.njk" as Printmarks %}
+  {% import "atoms/cta.njk" as CTA %}
 
   {%- set sectionId = params.id | default("work") -%}
   {%- set heading = params.copy.heading | default("Work") -%}
@@ -84,6 +85,13 @@
     "sm": ""
   } -%}
 
+  {#- "View all" link after the last project card, in the list's column. It leads
+      to the work landing page and carries no data-projects-el hook, so the card
+      choreography leaves it at rest. Label styling follows the card CTA
+      (serif, italic). -#}
+  {%- set viewAllStyles = {"base": "max-w-3xl mx-auto px-6 py-12 text-center"} -%}
+  {%- set viewAllLink = {"base": "font-serif text-2xl italic inline-block cta arrow-suffix text-primary-200 hover:text-primary-100"} -%}
+
   <section id="{{ sectionId }}"
            class="{{ [sectionStyles, params.classes] | classes }}"
            aria-labelledby="{{ headingId }}"
@@ -104,5 +112,8 @@
       </div>
     {%- endif %}
     {{ ProjectCards.render({ projects: params.projects, classes: "w-full" }) }}
+    <footer class="{{ viewAllStyles | classes }}">
+      {{ CTA.render({ text: "View all work", url: "/work/", classes: viewAllLink | classes }) }}
+    </footer>
   </section>
 {% endmacro %}
