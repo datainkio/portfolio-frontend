@@ -49,7 +49,7 @@
       at the text side), so it recedes behind the text and the text stays legible. -#}
   {%- set figure_styles = {
     "base": "not-prose relative col-span-full bg-page-graphpaper shadow-lg p-6",
-    "md": "p-12 m-0 h-full w-full origin-left [transform:perspective(125vw)_rotateY(15deg)] border-l border-neutral-800" if isRight else "p-12 m-0 h-full w-full origin-right [transform:perspective(125vw)_rotateY(-15deg)] border-r border-neutral-800",
+    "md": "p-12 m-0 h-full w-full origin-left border-l border-neutral-800" if isRight else "p-12 m-0 h-full w-full origin-right border-r border-neutral-800",
     "lg": "p-16 col-start-1 col-span-8 opacity-100 row-start-2" if isRight else "p-16 col-start-5 col-span-8 opacity-100 row-start-2"
     } -%}
 
@@ -60,7 +60,7 @@
       pushes landscape art past the viewport edge. -#}
   {%- set svg_figure_styles = {
     "base": "not-prose relative col-span-full bg-page-graphpaper shadow-lg p-6",
-    "md": "p-12 m-0 h-full w-full origin-left [transform:perspective(125vw)_rotateY(15deg)] border-l border-neutral-800" if isRight else "p-12 m-0 h-full w-full origin-right [transform:perspective(125vw)_rotateY(-15deg)] border-r border-neutral-800",
+    "md": "p-12 m-0 h-full w-full origin-left border-l border-neutral-800" if isRight else "p-12 m-0 h-full w-full origin-right border-r border-neutral-800",
     "lg": "p-16 col-start-1 col-span-8 opacity-100 row-start-2" if isRight else "p-16 col-start-5 col-span-8 opacity-100 row-start-2"
     } -%}
   {%- set svg_styles = {"base": "block h-full w-full"} -%}
