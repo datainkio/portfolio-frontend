@@ -79,6 +79,7 @@ export const EVENTS = {
   hero: makeSectionEvents("hero"),
   process: makeSectionEvents("process"),
   awards: makeSectionEvents("awards"),
+  impact: makeSectionEvents("impact"),
   work: makeSectionEvents("work"),
   // Work section local navigation (WorkNavManager scrollspy). Broadcasts the
   // active child group as { id }; id: null means no group is in the

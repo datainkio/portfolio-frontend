@@ -142,7 +142,7 @@ npm run diagrams:export:choreography        # Export choreography diagrams
 - `js/choreography/` - Animation system
   - `AnimationDirector.js` - Master coordinator (initializes sections, bus, and runtime gates)
   - `system/` - Base classes and infrastructure (`AbstractSection.js`, `AnimationBus.js`, `registry.js`, `gsap.js`)
-  - `organisms/` - Section-specific controllers (`hero/`, `background/`, `awards/`, `organizations/`, `work/`, `card/`)
+  - `organisms/` - Section-specific controllers (`hero/`, `background/`, `awards/`, `impact/`, `organizations/`, `work/`, `card/`)
   - `templates/landing/` - Animation choreography (LandingSequence)
   - `managers/` - Specialized managers (ReducedMotionHandler, ScrollSmootherManager, ScrollEffectsCoordinator, GelAnimationManager, SessionManager, RulerIntroManager, GlobalHeaderManager, WorkHeaderManager)
   - `config/` - Choreography config barrel + modules (`index/index.js`, `contracts/events/events.js`, `contracts/selectors/selectors.js`, `ix/*`, `displays/*`)
@@ -195,7 +195,7 @@ Example macro:
 **Section Controllers** (in `js/choreography/organisms/`)
 
 - Each section follows pattern: `<Section>.js`, `<Section>Animations.js`, `<Section>Triggers.js`
-- Active sections: `Hero`, `BackgroundVideo`, `Awards`, `Organizations`, `Work`
+- Active sections: `Hero`, `BackgroundVideo`, `Awards`, `Impact`, `Organizations`, `Work`
 - All sections extend `AbstractSection` base class
 - Sections communicate via AnimationBus events (e.g., `hero:intro:start`, `hero:intro:complete`)
 

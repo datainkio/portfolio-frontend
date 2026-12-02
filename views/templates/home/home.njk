@@ -7,6 +7,7 @@
 {#- CONTENT VIEWS -#}
 {% import "organisms/section/work.njk" as ProjectsSection %}
 {% import "organisms/section/hero.njk" as HeroSection %}
+{% import "organisms/section/impact.njk" as ImpactSection %}
 {% import "organisms/section/awards.njk" as AwardsSection %}
 {% import "organisms/section/organizations.njk" as OrganizationsSection %}
 
@@ -54,7 +55,8 @@
             class="focus:outline-none {{ main | classes }}">
         {%- set homeDoc = cms.home[0] -%}
         {{ HeroSection.render({ "id": "manifesto", "copy": value, "statements": homeDoc.statements, "buildDate": buildDate }) }}
-        {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects, "statistics": collections.featuredStatistics }) }}
+        {{ ImpactSection.render({ "id": "impact", "statistics": collections.featuredStatistics }) }}
+        {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects }) }}
         {{ OrganizationsSection.render({ "id": "organizations", "copy": organizationsCopy, "organizations": organizations }) }}
         {{ AwardsSection.render({ "id": "awards", "copy": recognition, "awards": awards}) }}
       </main>

@@ -1,5 +1,6 @@
 import Hero from "../organisms/hero/Hero.js";
 import BackgroundVideo from "../organisms/background/BackgroundVideo.js";
+import Impact from "../organisms/impact/Impact.js";
 import Awards from "../organisms/awards/Awards.js";
 import Organizations from "../organisms/organizations/Organizations.js";
 import Work from "../organisms/work/Work.js";
@@ -9,6 +10,7 @@ export const SECTION_REGISTRY = {
   video: BackgroundVideo,
   hero: Hero,
   process: Process,
+  impact: Impact,
   awards: Awards,
   organizations: Organizations,
   work: Work,
@@ -20,6 +22,7 @@ export function getSectionName(sectionId) {
     video: "Background Video",
     hero: "Hero Section",
     process: "Process Section",
+    impact: "Impact Section",
     awards: "Awards Section",
     organizations: "Organizations Section",
     work: "Work Section",

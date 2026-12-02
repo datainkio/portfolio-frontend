@@ -18,6 +18,7 @@ export const SELECTORS = {
   hero: "manifesto",
   process: "process",
   awards: "awards",
+  impact: "impact",
   work: "work",
   contact: "contact",
 
@@ -90,6 +91,15 @@ export const BUILD_INFO_SELECTORS = {
   // Presence attribute toggled on the cap <ul> to drive open-state layout (basis)
   // via Tailwind group-data variants.
   openAttribute: "data-open",
+};
+
+/** Impact section (`SELECTORS.impact`): roles carried by `data-impact-el`. */
+export const IMPACT_SELECTORS = {
+  elementAttribute: "data-impact-el",
+  header: "header",
+  heading: "heading",
+  frame: "frame",
+  item: "item",
 };
 
 export const AWARD_SELECTORS = {

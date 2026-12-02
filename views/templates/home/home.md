@@ -8,6 +8,7 @@ links:
   - "[skip-links-nav](../../organisms/navigation/skip-links-nav.md)"
   - "[sizzle-background](../../molecules/background/sizzle-background.md)"
   - "[hero](../../organisms/section/hero.md)"
+  - "[impact](../../organisms/section/impact.md)"
   - "[awards](../../organisms/section/awards.md)"
   - "[work](../../organisms/section/work.md)"
   - "[organizations](../../organisms/section/organizations.md)"
@@ -55,6 +56,7 @@ Actual execution order. Steps 1 and 4 are `head.njk` includes; step 6 is
 - `SectionCap` — `section-cap.njk`, `{title}` (preloader-state cap, not a content section).
 - `PageHeader.home_landing` — `home-landing.njk`, `{svg}` (also the preloader overlay).
 - `HeroSection` — `hero.njk`, `{id, copy}`.
+- `ImpactSection` — `impact.njk`, `{id, statistics}`.
 - `ProjectsSection` — `work.njk`, `{id, copy, projects}`.
 - `OrganizationsSection` — `organizations.njk`, `{id, copy, organizations}`.
 - `AwardsSection` — `awards.njk`, `{id, copy, awards}`.

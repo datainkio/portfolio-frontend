@@ -9,6 +9,7 @@ links:
   - "[[Hero|Hero]]"
   - "[[BackgroundVideo|BackgroundVideo]]"
   - "[[Awards|Awards]]"
+  - "[[Impact|Impact]]"
   - "[[Organizations|Organizations]]"
   - "[[Work|Work]]"
 ---

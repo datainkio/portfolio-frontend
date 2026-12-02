@@ -10,6 +10,10 @@ export { default as Awards } from "./awards/Awards.js";
 export { default as AwardsAnimations } from "./awards/AwardsAnimations.js";
 export { default as AwardsTriggers } from "./awards/AwardsTriggers.js";
 
+export { default as Impact } from "./impact/Impact.js";
+export { default as ImpactAnimations } from "./impact/ImpactAnimations.js";
+export { default as ImpactTriggers } from "./impact/ImpactTriggers.js";
+
 export { default as Organizations } from "./organizations/Organizations.js";
 export { default as OrganizationsAnimations } from "./organizations/OrganizationsAnimations.js";
 export { default as OrganizationsTriggers } from "./organizations/OrganizationsTriggers.js";
