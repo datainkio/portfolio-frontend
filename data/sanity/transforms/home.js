@@ -14,6 +14,7 @@ export function normalizeLandingRecords(records = []) {
       record?.pageBody,
     );
     const workBodyHtml = serializePortableTextToHtml(record?.workBody);
+    const impactBodyHtml = serializePortableTextToHtml(record?.impactBody);
 
     // The home query embeds featuredProjects via PROJECT_CARD_PROJECTION, which
     // emits slug/caseStudyUrl/externalLink but no `url`. Resolve it here so the
@@ -41,6 +42,7 @@ export function normalizeLandingRecords(records = []) {
       valuePropBodyHtml,
       statements,
       workBodyHtml,
+      impactBodyHtml,
       featuredProjects,
     };
   });

@@ -6,7 +6,7 @@ import { FEATURED_IMAGE_PROJECTION } from "../projections/image/featuredImagePro
 export const homeQuery = {
   id: "home",
   description:
-    "Home page singleton (hero, value copy and statements, and recognition)",
+    "Home page singleton (hero, value copy and statements, work, impact, organizations and recognition)",
   cacheDuration: process.env.SANITY_CACHE_DURATION || "1d",
   query: groq`*[_type == "home"] | order(_updatedAt desc)[0...1]{
     _id,
@@ -60,5 +60,16 @@ export const homeQuery = {
       }
     },
     "featuredProjects": featuredProjects[]->${PROJECT_CARD_PROJECTION},
+    impactHeading,
+    impactBody[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "asset": asset->{
+          "url": url,
+          "description": description
+        }
+      }
+    },
   }`,
 };
