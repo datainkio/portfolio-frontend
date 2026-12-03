@@ -55,7 +55,7 @@
             class="focus:outline-none {{ main | classes }}">
         {%- set homeDoc = cms.home[0] -%}
         {{ HeroSection.render({ "id": "manifesto", "copy": value, "statements": homeDoc.statements, "buildDate": buildDate }) }}
-        {{ ImpactSection.render({ "id": "impact", "statistics": collections.featuredStatistics }) }}
+        {{ ImpactSection.render({ "id": "impact", "copy": impact, "statistics": collections.featuredStatistics }) }}
         {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects }) }}
         {{ OrganizationsSection.render({ "id": "organizations", "copy": organizationsCopy, "organizations": organizations }) }}
         {{ AwardsSection.render({ "id": "awards", "copy": recognition, "awards": awards}) }}
