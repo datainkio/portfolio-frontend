@@ -101,7 +101,7 @@ export default class AnimationDirector {
 
     // Initialize global card behaviors — must precede sections so throw-variant
     // pin spacers (pinSpacing: true) are created before the work-header-pin,
-    // whose end (the Work section's bottom) depends on the height they add.
+    // so ScrollTrigger refreshes the card pins ahead of it.
     this.cardManager = new CardManager();
 
     // Initialize section controllers from registry
