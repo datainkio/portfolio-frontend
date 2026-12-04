@@ -1,9 +1,14 @@
 import AbstractSectionTriggers from "../../system/AbstractSectionTriggers.js";
-import { gsap, ScrollTrigger } from "/assets/js/choreography/system/gsap.js";
+import { ScrollTrigger } from "/assets/js/choreography/system/gsap.js";
 import { SCROLL_DEFAULTS } from "../../config/ix/scrolltriggers.js";
 import { SELECTORS } from "../../config/index/index.js";
 
 const WORK_EL_ATTR = "data-projects-el";
+
+// State hook set on the Work header once the first project has reached the top
+// of the viewport. work.njk decides what it means per breakpoint: below lg,
+// where a card fills the screen, it hides the header.
+const HEADER_COVERED_ATTR = "data-covered";
 
 /**
  * Work Trigger Defaults
@@ -56,14 +61,16 @@ export default class WorkTriggers extends AbstractSectionTriggers {
   /**
    * Pin the Work header at the top of the viewport from the section's top
    * reaching the viewport top until the first project reaches the viewport
-   * top, then hide it. The header sits behind the project cards, so without
-   * the hide it shows again through the vertical gaps between them. Scrolling
-   * back above the first project shows it again.
+   * top, then mark it covered (HEADER_COVERED_ATTR). Scrolling back above the
+   * first project removes the mark.
    *
-   * The hide is an opacity set, not a tween and not `visibility`: the heading
-   * labels the section (aria-labelledby) and stays in the accessibility tree.
-   * With no project in the list, the pin runs to the section's bottom and the
-   * header is never hidden.
+   * The mark is only a state hook; the template's classes act on it. Below lg
+   * a card fills the screen and the header sits behind the cards, so without
+   * hiding it there it shows again through the vertical gaps between them.
+   * From lg up the cards don't cover it and it stays visible. Keeping the
+   * breakpoint in CSS means a resize needs no rebind here. With no project in
+   * the list, the pin runs to the section's bottom and the header is never
+   * marked.
    *
    * pinSpacing is off so the header keeps its own place in the flow and the
    * project cards scroll over it; their triggers measure the same layout with
@@ -81,8 +88,11 @@ export default class WorkTriggers extends AbstractSectionTriggers {
     const firstProject = this.view.querySelector(`[${WORK_EL_ATTR}="project"]`);
 
     // Past the end of the pin the first card has covered the header.
-    const syncVisibility = (self) =>
-      gsap.set(header, { opacity: firstProject && self.progress >= 1 ? 0 : 1 });
+    const syncCovered = (self) =>
+      header.toggleAttribute(
+        HEADER_COVERED_ATTR,
+        Boolean(firstProject) && self.progress >= 1,
+      );
 
     this._header = header;
     this._headerPin = ScrollTrigger.create({
@@ -94,16 +104,16 @@ export default class WorkTriggers extends AbstractSectionTriggers {
       pin: header,
       pinSpacing: false,
       markers: false,
-      onLeave: syncVisibility,
-      onEnterBack: syncVisibility,
-      onRefresh: syncVisibility,
+      onLeave: syncCovered,
+      onEnterBack: syncCovered,
+      onRefresh: syncCovered,
     });
   }
 
   _killHeaderPin() {
     this._headerPin?.kill();
     this._headerPin = null;
-    if (this._header) gsap.set(this._header, { clearProps: "opacity" });
+    this._header?.removeAttribute(HEADER_COVERED_ATTR);
     this._header = null;
   }
 
