@@ -1,17 +1,23 @@
 {% macro render(params = {}) %}
   {%- set stats = params.stats | default([]) -%}
-  {%- set styles = params.styles or {} -%}
+  {%- set styles = {
+    "item": "flex-col-reverse justify-end",
+    "term": "text-sm text-neutral-200",
+    "value": "font-display font-light text-3xl text-primary-200 md:text-5xl",
+    "description": "order-first text-xs text-neutral-400"
+  } -%}
   <dl class="{{ params.classes | classes }}"
       aria-label="{{ params.aria | default("Metadata") }}">
     {% for item in stats %}
       {% if item.value %}
-        <div class="{{ ['meta-item break-inside-avoid-column font-display text-sm flex flex-col gap-1 p-2', styles.item] | classes }}"{% if params.itemAttrs %} {{ params.itemAttrs | safe }}{% endif %}>
-          <dt{% if styles.term %} class="{{ styles.term | classes }}"{% endif %}>{{ item.key }}</dt>
-          <dd{% if styles.value %} class="{{ styles.value | classes }}"{% endif %}>
+        <div class="{{ ['meta-item break-inside-avoid-column font-display text-sm flex flex-col gap-1 p-2', styles.item] | classes }}"
+             {% if params.itemAttrs %}{{ params.itemAttrs | safe }}{% endif %}>
+          <dt {% if styles.term %}class="{{ styles.term | classes }}"{% endif %}>{{ item.key }}</dt>
+          <dd {% if styles.value %}class="{{ styles.value | classes }}"{% endif %}>
             {{ item.value }}
           </dd>
           {%- if item.description %}
-            <dd{% if styles.description %} class="{{ styles.description | classes }}"{% endif %}>{{ item.description }}</dd>
+            <dd {% if styles.description %}class="{{ styles.description | classes }}"{% endif %}>{{ item.description }}</dd>
           {%- endif %}
         </div>
       {% endif %}
