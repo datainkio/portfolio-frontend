@@ -102,10 +102,14 @@ export default class WorkTriggers extends AbstractSectionTriggers {
     const firstProject = this.view.querySelector(`[${WORK_EL_ATTR}="project"]`);
     if (!firstProject) return;
 
-    // Active from the first project reaching the top to the end of the page,
-    // so the mark stays on for the rest of the section and after it.
+    // Runs from the first project reaching the top to the end of the page, so
+    // the mark stays on for the rest of the section and after it. The state is
+    // read from the scroll position, not self.isActive: after a refresh that
+    // moves the start (the layout settling on load, below lg), isActive still
+    // holds the pre-refresh answer and marked the header covered at the top
+    // of the page.
     const syncCovered = (self) =>
-      header.toggleAttribute(HEADER_COVERED_ATTR, self.isActive);
+      header.toggleAttribute(HEADER_COVERED_ATTR, self.scroll() >= self.start);
 
     this._headerCover = ScrollTrigger.create({
       id: "work-header-cover",
