@@ -100,8 +100,8 @@ export default class AnimationDirector {
     this.stage = new ScrollEffectsCoordinator(this.bus); // Pass bus to ScrollEffectsCoordinator
 
     // Initialize global card behaviors — must precede sections so throw-variant
-    // pin spacers (pinSpacing: true) are in the DOM before _bindHeaderPin
-    // measures the footer position for the work-header-pin end value.
+    // pin spacers (pinSpacing: true) are created before the work-header-pin,
+    // whose end (the Work section's bottom) depends on the height they add.
     this.cardManager = new CardManager();
 
     // Initialize section controllers from registry

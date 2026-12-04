@@ -52,26 +52,31 @@ export default class WorkTriggers extends AbstractSectionTriggers {
     this._bindHeaderPin();
   }
 
+  /**
+   * Pin the Work header at the top of the viewport for the length of the
+   * section: from the section's top reaching the viewport top until its bottom
+   * reaches the viewport bottom. pinSpacing is off so the header keeps its own
+   * place in the flow and the project cards scroll over it; their triggers
+   * measure the same layout with or without the pin.
+   *
+   * The end is a position string, not a measured distance, so ScrollTrigger
+   * recomputes it on every refresh (resize, late images, card pin spacers).
+   */
   _bindHeaderPin() {
     this._headerPin?.kill();
     this._headerPin = null;
 
     const header = this.view?.querySelector(`[${WORK_EL_ATTR}="header"]`);
-    const footer = this.view?.querySelector(`[${WORK_EL_ATTR}="footer"]`);
-    if (!header || !footer || !this.view) return;
-
-    const scrollDistance =
-      footer.getBoundingClientRect().bottom -
-      this.view.getBoundingClientRect().top;
+    if (!header || !this.view) return;
 
     this._headerPin = ScrollTrigger.create({
       id: "work-header-pin",
       trigger: this.view,
       start: "top top",
-      end: `+=${scrollDistance}`,
+      endTrigger: this.view,
+      end: "bottom bottom",
       pin: header,
       pinSpacing: false,
-      invalidateOnRefresh: false,
       markers: false,
     });
   }
