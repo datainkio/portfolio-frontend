@@ -100,13 +100,14 @@ export const SECTION_OVERRIDES = Object.freeze({
   card: {
     // Variant 01 (below lg): figure sticks to the viewport top while the body
     // scrolls over it. See specs/animation/project-card-responsiveness.md.
-    // Variant 02 (lg+): body parallax — subtle vertical offset as card scrolls.
+    // Variant 02 (lg+): static (default scrolling); the parallax variant remains
+    // available through the `?cardVariant=parallax` override.
     reduced: { animation: { variant: "reduced" } },
     base: CARD_STICKY_PROFILE,
     sm: CARD_STICKY_PROFILE,
     md: CARD_STICKY_PROFILE,
-    lg: CARD_PARALLAX_PROFILE,
-    xl: CARD_PARALLAX_PROFILE,
+    lg: CARD_STATIC_PROFILE,
+    xl: CARD_STATIC_PROFILE,
   },
   work: {
     // reduced: { animation: { variant: "reduced" } },

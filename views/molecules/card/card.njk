@@ -3,11 +3,17 @@
 {% import "molecules/stats/stats.njk" as Details %}
 {% macro render(params = {}) %}
 
-  {#- Data guards -#}
+  {#- DATA GUARDS -#}
   {%- set title = params.title -%}
   {%- set headingLevel = params.headingLevel | default(3) -%}
   {%- set description_txt = params.description -%}
   {%- set byline_txt = params.byline -%}
+  {#- Slug line text for the press marks. Defaults to the first name in the
+      byline (the client); pass `slug` to override. -#}
+  {%- set slug_txt = params.slug -%}
+  {%- if not slug_txt and byline_txt -%}
+    {%- set slug_txt = byline_txt.split(",") | first | trim -%}
+  {%- endif -%}
   {%- set meta = params.meta | default([]) -%}
   {%- set image = params.image -%}
   {%- set width = image and (image.width or image.asset.metadata.dimensions.width) -%}
@@ -26,11 +32,14 @@
   {%- set posterSrc = (video and video.poster and video.poster.url) or imageSrc -%}
   {%- set hasMedia = imageSrc or videoSrc -%}
 
-  {#- Styling -#}
+  {#- STYLING -#}
 
-  {%- set root = {"base": "relative text-neutral-950 isolate w-full pb-[25dvh]", "lg": "p-4"} -%}
+  {%- set root = {
+    "base": "relative text-neutral-950 isolate w-full pb-[25dvh]",
+    "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg"
+  } -%}
 
-  {%- set figure = {"base": "bg-primary-900 m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md"} -%}
+  {%- set figure = {"base": "m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md order-2"} -%}
 
   {%- set imageCSS = {"base": "w-full h-full object-cover object-center"} -%}
   {%- set imageSrc = imageSrc | imageUrl({w: 1020}) -%}
@@ -38,18 +47,18 @@
   {%- set body = {
     "base": "shadow-lg grid grid-cols-6 inner-border px-6 py-6 m-4 mb-8 relative z-10 content-end bg-neutral-100",
     "md": "max-w-xl  ml-auto mr-4",
-    "lg": "mr-[-4rem]"
+    "lg": "contents"
   } -%}
 
   {%- set eyebrow = {"base": "eyebrow text-xs uppercase tracking-wide col-span-full m-0", "lg": "text-sm"} -%}
 
   {%- set header = {
     "base": "header col-span-5 pb-2 pr-2 hover:no-underline border-dotted border-r-3 border-neutral-600",
-    "lg": "border-0"
+    "lg": "border-0 order-1 pb-4"
   } -%}
 
   {%- set heading = {
-    "base": "text-neutral-950 text-xl leading-6 font-display mt-1",
+    "base": "text-slate-900 text-xl leading-6 font-display mt-1",
     "sm": "text-3xl",
     "md": "text-xl leading-6",
     "xl": "text-2xl leading-6"
@@ -57,14 +66,14 @@
 
   {%- set byline = {"base": "byline text-sm font-display"} -%}
 
-  {%- set description = {"base": "sr-only col-span-full", "lg": "pb-4 not-sr-only"} -%}
+  {%- set description = {"base": "sr-only col-span-full", "lg": "prose text-bold pb-4 not-sr-only order-3 pt-4"} -%}
 
   {%- set stats = {"base": "col-span-full text-neutral-950 sr-only"} -%}
 
   {%- set footer = {
     "base": "my-auto px-4",
     "md": "px-2",
-    "lg": "w-full col-span-full border-dotted border-t-3 border-neutral-600"
+    "lg": "w-full col-span-full border-dotted border-t-3 border-neutral-600 order-4"
   } -%}
 
   {%- set linky = {
@@ -72,6 +81,39 @@
     "sm": "arrow-suffix",
     "lg": "w-full text-center pt-2"
   } -%}
+
+  {#- PRESS MARKS: crop marks, slug line, registration mark, color strip.
+      Everything is positioned against the root's edges, which at lg are the
+      trim of the paper sheet. Below lg the root is not the sheet, so the
+      whole layer stays hidden. -#}
+  {%- set marks = {"base": "hidden", "lg": "block absolute inset-0 pointer-events-none"} -%}
+
+  {#- Crop marks: 14px hairlines, 5px clear of each corner, in the paper color. -#}
+  {%- set crop = {"base": "absolute bg-neutral-100"} -%}
+  {%- set crops = [
+    "right-full top-0 mr-[5px] w-3.5 h-px",
+    "bottom-full left-0 mb-[5px] w-px h-3.5",
+    "left-full top-0 ml-[5px] w-3.5 h-px",
+    "bottom-full right-0 mb-[5px] w-px h-3.5",
+    "right-full bottom-0 mr-[5px] w-3.5 h-px",
+    "top-full left-0 mt-[5px] w-px h-3.5",
+    "left-full bottom-0 ml-[5px] w-3.5 h-px",
+    "top-full right-0 mt-[5px] w-px h-3.5"
+  ] -%}
+
+  {#- Slug, registration mark and strip share one axis, 16px left of the trim. -#}
+  {%- set slug = {
+    "base": "absolute right-full top-4 mr-[9px] [writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-mono font-medium text-[10px] leading-[14px] tracking-[.14em] uppercase text-neutral-300"
+  } -%}
+
+  {#- The number comes from the `project` counter set on the list. -#}
+  {%- set folio = {"base": "before:content-[counter(project,decimal-leading-zero)]"} -%}
+
+  {%- set registration = {"base": "absolute right-full top-1/2 -translate-y-1/2 mr-[5px] w-[21px] h-[21px] text-[#f64c0b]"} -%}
+
+  {%- set strip = {"base": "absolute right-full bottom-5 mr-3 flex flex-col gap-0.5"} -%}
+  {%- set swatch = {"base": "block w-2 h-2"} -%}
+  {%- set patches = ["bg-[#f64c0b]", "bg-neutral-100", "bg-neutral-300", "bg-neutral-400", "bg-neutral-600"] -%}
 
   <article data-card-el="root"
            class="{{ root | classes }} {{ classes | classes }}">
@@ -135,6 +177,30 @@
         {% endif %}
       </footer>
 
+    </div>
+
+    {#- Press marks. Decorative, so hidden from AT. -#}
+    <div data-card-el="marks" aria-hidden="true" class="{{ marks | classes }}">
+      {%- for placement in crops %}
+        <span class="{{ crop | classes }} {{ placement }}"></span>
+      {%- endfor %}
+      <div class="{{ slug | classes }}">
+        <span class="{{ folio | classes }}"></span>{% if slug_txt %} — {{ slug_txt }}{% endif %}
+      </div>
+      <svg class="{{ registration | classes }}"
+           viewBox="0 0 21 21"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1"
+           focusable="false">
+        <circle cx="10.5" cy="10.5" r="6" />
+        <path d="M10.5 0v21M0 10.5h21" />
+      </svg>
+      <div class="{{ strip | classes }}">
+        {%- for patch in patches %}
+          <span class="{{ swatch | classes }} {{ patch }}"></span>
+        {%- endfor %}
+      </div>
     </div>
 
   </article>

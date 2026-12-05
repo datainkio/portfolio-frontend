@@ -8,6 +8,7 @@ import stringConfig from "./string.js";
 import imageConfig from "./image.js";
 import colorConfig from "./color.js";
 import designConfig from "./design.js";
+import svgConfig from "./svg.js";
 
 export default function (eleventyConfig) {
   arrayConfig(eleventyConfig);
@@ -18,6 +19,7 @@ export default function (eleventyConfig) {
   imageConfig(eleventyConfig);
   colorConfig(eleventyConfig);
   designConfig(eleventyConfig);
+  svgConfig(eleventyConfig);
 
   eleventyConfig.addFilter("datatype", function (value) {
     if (Array.isArray(value)) {

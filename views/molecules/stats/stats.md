@@ -45,3 +45,7 @@ Follows the [Component API spec](../../../specs/views/component-api.views-spec.m
 ## Open Questions
 
 - Are the inferred data dependencies complete, or are some supplied indirectly (front matter, computed data, Sanity)?
+
+## Slot defaults
+
+Each `styles` slot has a default, and a caller's value replaces it whole (2026-12-05). The defaults are the homepage Impact look; `value` is `font-display font-light text-3xl text-primary-200 md:text-5xl`. A replacement must restate everything the slot needs, because two text sizes on one element are resolved by stylesheet order, not class order. [[project-metadata.njk]] sets its own defaults for the project page, with `value` at `text-lg`.

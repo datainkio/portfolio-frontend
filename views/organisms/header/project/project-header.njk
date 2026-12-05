@@ -27,6 +27,30 @@
       <p class="prose prose-2xl text-neutral-100 mb-0">{{ params.project.abstract | safe }}</p>
     </section>
 
-    {{ Media.render({ image: params.project.featuredImage, classes: imageFigureStyles, styles: imageStyles }) }}
+    {#- Featured media: the project's video when it has one, else its image.
+        Media gives video precedence and plays it muted and looped while it
+        is in view, with controls; the poster is the video's own, else the
+        featured image. -#}
+    {%- set featuredImage = params.project.featuredImage -%}
+    {%- set featuredVideo = params.project.featuredVideo or {} -%}
+    {%- set videoSrc = featuredVideo.url or featuredVideo.videoUrl -%}
+    {%- set video = null -%}
+    {%- if videoSrc -%}
+      {%- set posterSrc = (featuredVideo.poster and featuredVideo.poster.url) or (featuredImage and featuredImage.asset and featuredImage.asset.url) -%}
+      {%- set video = {
+        "src": videoSrc,
+        "poster": (posterSrc | imageUrl({w: 1600})) if posterSrc else "",
+        "mimeType": featuredVideo.mimeType,
+        "autoplay": true
+      } -%}
+    {%- endif -%}
+    {{ Media.render({
+      image: featuredImage,
+      video: video,
+      alt: featuredVideo.alt,
+      caption: featuredVideo.caption,
+      classes: imageFigureStyles,
+      styles: imageStyles
+    }) }}
   </header>
 {% endmacro %}

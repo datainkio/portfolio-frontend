@@ -26,3 +26,7 @@ Card videos carry `data-play-in-view` instead of `autoplay` on purpose: `autopla
 The `preload` attribute is the template's call, not this module's: the hero renders `preload="metadata"`, card videos `preload="none"`. `load()` is still called after the `src` assignment, because WebKit doesn't reliably pick up a bare reassignment.
 
 Reduced motion: `[data-motion-optional]` videos never get a `src`, so their poster stands in and the observer stops watching them.
+
+## Reduced motion and in-view videos
+
+Under `prefers-reduced-motion`, `observeInViewVideos` never calls `play()` (2026-12-05). A `[data-motion-optional]` video is left without a `src`, so its poster stands in. A video without that attribute is content: it gets its `src`, is unobserved, and plays only from its own controls. The project header's featured video is the first of that kind.

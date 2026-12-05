@@ -47,10 +47,17 @@ The `<video>` ships with no `src` — only `data-src` plus `data-defer-video`, h
 Card motion is choreographed and responsive to breakpoint:
 
 - **base–md**: sticky figure (sticky.js) — the figure pins to the viewport while the body scrolls over it
-- **lg+**: parallax (parallax.js) — subtle vertical parallax between body and figure, body moves 12% upward on scroll while figure remains at default speed
+- **lg+**: static (default scrolling) — no card motion; the parallax variant (parallax.js) stays selectable through `?cardVariant=parallax`. Visually the card reads as one panel in the order header, figure, description, footer: the body is `lg:contents` and the children are ordered with `lg:order-*` classes on the article's flex column, without changing the DOM.
 - **reduced motion**: all motion disabled; card renders from CSS alone
 
 See [[Card.js]] for the organism controller and [[card-motion.js]] for the motion factories.
+
+## Press marks
+
+At `lg` and up the card carries printer's marks in a `[data-card-el="marks"]` layer: crop marks at the four corners, a vertical slug line, a registration mark and a colour strip, all placed against the article's edges. The layer is decorative (`aria-hidden`) and hidden below `lg`, where the article is not the sheet.
+
+- **Slug line:** a two-digit number, then the `slug` param. Without `slug` it falls back to the first name in `byline`. [[project.njk]] passes the project's industry.
+- **Number:** a CSS counter named `project`. [[project-cards.njk]] resets it on the list and increments it on each item, so a card rendered outside that list shows `00`.
 
 ## Role in the System
 

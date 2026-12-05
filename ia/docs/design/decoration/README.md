@@ -3,6 +3,7 @@ title: Decoration
 description: "The utilities that dress a surface, built on the tokens: gels, patterns, graph paper, radius, shadow, borders, masks, registration marks, and arrows."
 type: index
 ---
+# Decoration
 
 These are the project's own classes for decoration, and each page shows the
 syntax and a live sample. They sit between the tokens and the components:

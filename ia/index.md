@@ -21,6 +21,9 @@ eleventyComputed:
   work:
     heading: "{{ cms.home[0].workHeading }}"
     body: "{{ cms.home[0].workBodyHtml | safe }}"
+  impact:
+    heading: "{{ cms.home[0].impactHeading }}"
+    body: "{{ cms.home[0].impactBodyHtml | safe }}"
 metaDescription: "no metaDescription defined"
 metaKeywords: "user experience, eleventy, sanity, tailwind"
 canonicalUrl: "https://dataink.io"

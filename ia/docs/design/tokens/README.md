@@ -3,7 +3,7 @@ title: Tokens
 description: Every design token the site declares, rendered from the theme files that declare it, with where each group comes from and how to change it.
 type: index
 ---
-
+# Tokens
 Tokens are the named values every component draws on: colour, type, spacing,
 and motion. Each one is a Tailwind theme variable, so you use
 it as an ordinary utility (`bg-primary-500`, `p-4`, `text-2xl`,

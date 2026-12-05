@@ -76,13 +76,14 @@ The registry key, element attribute, and rendered DOM id differ. Don't assume `#
 | Registry key    | Template                                                         | DOM id          | Element attribute         | Controller                                 |
 | --------------- | ---------------------------------------------------------------- | --------------- | ------------------------- | ------------------------------------------ |
 | `hero`          | `views/organisms/section/hero.njk`                               | `manifesto`     | `data-hero-el`            | `organisms/hero/Hero.js`                   |
+| `impact`        | `views/organisms/section/impact.njk`                             | `impact`        | `data-impact-el`          | `organisms/impact/Impact.js`               |
 | `video`         | `views/molecules/background/sizzle-background.njk`               | `background`    | — (media resolved by tag) | `organisms/background/BackgroundVideo.js`  |
 | `work`          | `views/organisms/section/work.njk`                               | `work`          | `data-projects-el`        | `organisms/work/Work.js`                   |
 | `organizations` | `views/organisms/section/organizations.njk`                      | `organizations` | `data-organizations-el`   | `organisms/organizations/Organizations.js` |
 | `awards`        | `views/organisms/section/awards.njk`                             | `awards`        | `data-awards-el`          | `organisms/awards/Awards.js`               |
 | `process`       | `views/organisms/section/process.njk` — not rendered on any page | `process`       | `data-process-el`         | `organisms/process/Process.js`             |
 
-DOM ids live in `SELECTORS` ([`selectors.js`](js/choreography/config/contracts/selectors/selectors.js)). The homepage order is hero → work → organizations → awards.
+DOM ids live in `SELECTORS` ([`selectors.js`](js/choreography/config/contracts/selectors/selectors.js)). The homepage order is hero → impact → work → organizations → awards.
 
 ## Renames
 
@@ -132,7 +133,7 @@ Full context is in the `choreography` skill. Fast-path pointers:
 
 - Config barrel: [`js/choreography/config/index/index.js`](js/choreography/config/index/index.js)
 - Event contracts: [`js/choreography/config/contracts/events/events.js`](js/choreography/config/contracts/events/events.js)
-- Section registry: [`js/choreography/system/registry.js`](js/choreography/system/registry.js) — `hero, video, process, awards, organizations, work`
+- Section registry: [`js/choreography/system/registry.js`](js/choreography/system/registry.js) — `hero, video, process, awards, impact, organizations, work`
 - Boot sequence: `director:ready` → `preloader:out` → `LandingSequence` (never bypass)
 - Always emit/listen via `AnimationBus`; JS binds to `data-<section>-el` attributes, never CSS classes; every ScrollTrigger animation needs a reduced-motion branch
 - `build:js` bundles from `AnimationDirector.js` with esbuild into `assets/js/choreography/bundle.js` (git-ignored) — `npm run quick` fails on a broken import

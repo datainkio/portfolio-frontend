@@ -35,7 +35,7 @@ Sanity ──┐
          │  GROQ (homeQuery, data/sanity/queries/home.js)
          ▼
 data/sanity/transforms/home.js  (normalizeLandingRecords)
-         │  → valuePropBodyHtml, workBodyHtml, featuredProjects[].url
+         │  → valuePropBodyHtml, workBodyHtml, impactBodyHtml, featuredProjects[].url
          ▼
 Eleventy Sanity collections  (eleventy/collections/sanity.js)
          │  exposes cms.home[0] + collections.home / collections.awards /

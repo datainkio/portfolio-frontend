@@ -33,3 +33,7 @@ carries `decision`, `result`, resolved `activities[]` (`ACTIVITY_PROJECTION`) an
 - Path: `data/sanity/projections/project/projectPageProjection.js`
 
 Related: [[data/sanity/projections/README|projections]]
+
+## Featured video
+
+`featuredVideo` is the dereferenced `videoAsset`, optional (added 2026-12-05): `alt`, `caption`, `videoUrl` (external), `url` and `mimeType` (uploaded file), and `poster { url, alt }`. The project header shows it in place of the featured image. `loop`, `muted` and `autoplay` are not projected here, because the page plays the video only on request; the card projection carries them.

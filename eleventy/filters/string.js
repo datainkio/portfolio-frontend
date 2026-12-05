@@ -43,10 +43,10 @@ export default function (eleventyConfig) {
     headingIdsRule(md, (env) => env?.page?.url),
   );
   eleventyConfig.on("eleventy.before", () => usedHeadingIds.clear());
+  eleventyConfig.addFilter("dropcap", dropcap);
   eleventyConfig.addFilter("prettify", prettify);
   eleventyConfig.addFilter("classes", classes);
   eleventyConfig.addFilter("slugify", slugify);
-  eleventyConfig.addFilter("clearSVGFills", clearSVGFills);
 }
 
 /**
@@ -61,6 +61,54 @@ export default function (eleventyConfig) {
  */
 export function truncate(str, length) {
   return str.length > length ? str.substring(0, length) + "..." : str;
+}
+
+/**
+ * Wrap the first visible character of a string or HTML fragment in a <span>,
+ * so a drop cap can take styles that ::first-letter ignores (width, height,
+ * aspect-ratio, display).
+ *
+ * The first character is the first non-whitespace character outside a tag, so
+ * plain text and HTML both work: in "<p>First…</p>" it is the "F" inside the
+ * <p>. An HTML entity (&amp;) counts as one character. Input with no text is
+ * returned unchanged.
+ *
+ * The <span> always carries DROPCAP_GEOMETRY, the classes that make it a
+ * left-floated square one line tall. Callers pass only the look: font, size,
+ * colour, border, margin.
+ *
+ * The result is HTML: pipe it through `safe`. Plain text is not escaped here,
+ * so only pass text you would already render with `safe`.
+ *
+ * @param {string} html - Plain text or HTML content to process
+ * @param {string} styles - Look classes added after the geometry classes
+ * @returns {string} The content with its first character wrapped
+ *
+ * EXAMPLE:
+ * {{ article.body | dropcap("text-6xl font-bold mr-2") | safe }}
+ * => "<p><span class="float-left grid place-items-center aspect-square h-[1em] leading-none text-6xl font-bold mr-2">F</span>irst paragraph...</p>"
+ */
+// Tailwind reads these from the rendered pages in _site, so keep each one a
+// complete class name with no characters that HTML would escape (&, <, >, ").
+const DROPCAP_GEOMETRY =
+  "float-left grid place-items-center aspect-square h-[1.25em] leading-none";
+
+export function dropcap(html, styles = "") {
+  if (typeof html !== "string") return html;
+
+  // Skip leading tags, comments and whitespace, then take one entity or one
+  // code point (the `u` flag keeps a surrogate pair together).
+  const match = html.match(/^((?:\s+|<[^>]*>)*)(&#?\w+;|[^<])/u);
+  if (!match) return html;
+
+  const [whole, lead, character] = match;
+  const look = String(styles ?? "")
+    .trim()
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;");
+  const classes = look ? `${DROPCAP_GEOMETRY} ${look}` : DROPCAP_GEOMETRY;
+
+  return `${lead}<span class="${classes}">${character}</span>${html.slice(whole.length)}`;
 }
 
 /**
@@ -211,27 +259,4 @@ export function slugify(str) {
     .replace(/[^\w\s-]/g, "")
     .replace(/[\s_-]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-
-/**
- Remove hard-coded fills from any SVG element.
-
-  Removes:
-    fill="#000"
-    fill='red'
-    fill = "#fff"
-
-  Preserves:
-    fill-rule
-    fill-opacity
-    fill-rule="evenodd"
- * @param {string} source- The SVG string to process
- * @returns {string} The processed SVG string with styles replaced by classes
- *
- * EXAMPLE:
- * {{ svgString | replaceStylesWithClasses }}
- * => "<svg class="w-6 h-6 text-neutral-500">...</svg>"
- */
-export function clearSVGFills(source) {
-  return source.replace(/\sfill\s*=\s*["'][^"']*["']/g, "");
 }

@@ -1,0 +1,76 @@
+{% macro render(params = {}) %}
+  {% import "molecules/stats/stats.njk" as Statistics %}
+  {% import "molecules/printmarks.njk" as Printmarks %}
+  {% import "atoms/svg/halftone.njk" as Halftone %}
+
+  {#- DATAGUARDS -#}
+  {%- set sectionId = params.id | default("impact") -%}
+  {%- set heading = params.copy.heading | default("Impact") -%}
+  {%- set headingId = params.headingId | default(sectionId ~ "-heading") -%}
+  {%- set body = params.copy.body | default("<p>Oh noes! Content missing for the work section.</p>") -%}
+  {%- set statistics = [] -%}
+  {%- for statistic in params.statistics or [] -%}
+    {%- set _ = statistics.push({ key: statistic.label, value: statistic.value, description: statistic.description }) -%}
+  {%- endfor -%}
+
+  {#- STYLING -#}
+  {%- set sectionStyles = {"base": "mx-auto p-12 bg-page-graphpaper", "lg": "p-16"} -%}
+
+  {%- set header = {
+    "base": "grid grid-cols-12 gap-4 pb-8 mb-2 border-b border-neutral-400 text-left",
+    "md": "items-center",
+    "lg": "pb-8"
+  } -%}
+
+  {%- set title = {
+    "base": "font-display text-neutral-200 text-4xl col-span-4 text-left",
+    "sm": "text-5xl",
+    "md": "text-6xl col-span-4 text-center h-auto",
+    "lg": "text-7xl"
+  } -%}
+  {%- set halftoneStyles = {"base": "col-span-8 text-neutral-200 opacity-50", "md": "hidden"} -%}
+  {%- set bodyStyles = {
+    "base": "prose text-neutral-200 col-span-full",
+    "md": "col-span-7 col-start-5 border-l border-neutral-400 pl-6"
+  } -%}
+
+
+  {%- set statisticsStyles = {"base": "grid grid-cols-2 gap-4 py-4", "md": "grid-cols-4 gap-6"} -%}
+  {%- set statisticsFrameStyles = {"base": "relative max-w-7xl my-8"} -%}
+  {%- set statisticsMarks = {
+    "inset": "4",
+    "ink": false,
+    "registration": false,
+    "trim": {
+      "color": "neutral-400",
+      "size": "3",
+      "inset": "4",
+      "weight": "1"
+    },
+    "marginBleed": {
+      "color": "primary-100/60",
+      "bleedColor": "neutral-400",
+      "size": "1",
+      "style": "dashed",
+      "marginInset": "0",
+      "bleedInset": "2"
+    }
+  } -%}
+
+  {%- if statistics.length %}
+    <section id="{{ sectionId }}"
+             class="{{ [sectionStyles, statisticsFrameStyles, params.classes] | classes }}"
+             aria-labelledby="{{ headingId }}"
+             data-scroll-section>
+      <header data-impact-el="header" class="{{ header | classes }}">
+        <h2 id="{{ headingId }}"
+            data-impact-el="heading"
+            class="{{ title | classes }}">{{ heading }}</h2>
+        {{ Halftone.render({ classes: halftoneStyles }) }}
+        <div class="{{ bodyStyles | classes }}">{{ body | safe }}</div>
+      </header>
+      {{ Statistics.render({ stats: statistics, classes: statisticsStyles, aria: "Impact", itemAttrs: 'data-impact-el="item"' }) }}
+      {{ Printmarks.render(statisticsMarks) }}
+    </section>
+  {%- endif %}
+{% endmacro %}

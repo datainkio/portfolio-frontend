@@ -4,7 +4,8 @@
                   alt, caption). The only source that gets intrinsic width/height.
   params.picture: pre-rendered <picture>/<img> HTML (e.g. `image.file.html`).
                   Carries its own alt; reach its <img> via `[&_img]:` in styles.image.
-  params.video:   { src, poster, mimeType }.
+  params.video:   { src, poster, mimeType, autoplay }. `autoplay: true` plays it
+                  muted and looped while it is in view (see the video branch).
   params.alt / params.caption: fallbacks for image.alt / image.caption; the
                   only alt/caption for picture and video.
   params.classes: the <figure> root — string, variant map, or array.
@@ -35,9 +36,16 @@
       {%- if video -%}
         {#- Inside the zoom trigger the video is an inert poster (no controls:
             a button can't hold interactive content); the dialog plays it. -#}
-        <video src="{{ video.src }}"
+        {#- video.autoplay: no `src` and no `autoplay` attribute. The video
+            waits as `data-src`, and deferred-videos.js gives it a src and
+            plays it as it nears the viewport, then pauses it when it leaves.
+            It loops, and keeps its controls so it can be paused. Under
+            reduced motion it gets its src and does not play. Ignored inside
+            the zoom trigger. -#}
+        {%- set autoplay = video.autoplay and not params.zoom -%}
+        <video {% if autoplay %}data-defer-video data-play-in-view data-src="{{ video.src }}" loop{% else %}src="{{ video.src }}"{% endif %}
                {% if video.poster %}poster="{{ video.poster }}"{% endif %}
-               preload="{{ 'none' if video.poster else 'metadata' }}"
+               preload="{{ 'none' if (video.poster or autoplay) else 'metadata' }}"
                muted
                playsinline
                {% if params.zoom %}aria-hidden="true" tabindex="-1"{% else %}controls{% if alt %} aria-label="{{ alt }}"{% endif %}{% endif %}

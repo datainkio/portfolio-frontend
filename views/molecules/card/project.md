@@ -34,6 +34,7 @@ Classified as a **component** at the atomic **molecule** level based on its loca
 | `description` | string       | Defaults to `project.abstract`.                                                                                                                                    |
 | `roles`       | string       | Read to build a roles string that is never passed to the card. No effect.                                                                                          |
 | `activities`  | string       | Defaults to the joined `project.activityTitles`. Feeds the "Deliverables" meta row.                                                                                |
+| `slug`        | string       | Text for the card's press-mark slug line. Defaults to `project.industry` (2026-12-05); before that the card fell back to the first organization in the byline.     |
 | `meta`        | array        | Defaults to one row: `{ key: "Deliverables", value: activities }`.                                                                                                 |
 | `eager`       | boolean      | Passed to the card.                                                                                                                                                |
 | `styles`      | object       | Passed to the card. See the slot table.                                                                                                                            |
