@@ -1,3 +1,4 @@
+
 {#- FUNCTIONALITY IMPORTS -#}
 {% import "organisms/status/preloader.njk" as Preloader %}
 {% import "organisms/header/badge.njk" as Badge %}
@@ -13,6 +14,7 @@
 
 
 {#- CONTENT -#}
+{# Note that content values - include title and other metadata - are set in frontmatter #}
 {%- set home = collections.home[0] -%}
 {%- set projects = home.featuredProjects -%}
 {%- set awards = collections.awards -%}
@@ -29,16 +31,11 @@
     pinned to the bottom of <body> — whose height ScrollSmoother sets to the
     content height — and <main> reserves that space with bottom padding.
     pb-48 must stay >= the footer's rendered height. -#}
-{%- set main = {"base": "relative flex flex-col col-span-full pb-48"} -%}
+{%- set main = {"base": "relative flex flex-col col-span-full max-w-7xl mx-auto pb-48 px-8"} -%}
 
 
-{# Note that content values - include title and other metadata - are set in frontmatter #}
 <!DOCTYPE html>
 {% include "layouts/partials/dev-note/dev-note.njk" %}
-{#- overflow-x-clip: same guard as base.njk — keeps horizontal overflow from
-    widening the mobile layout viewport. bg-page-graphpaper: the page
-    background (colour and grid) lives on <body> (it was on <html> until
-    2026-11-24); the preloader uses the same utility. <html> carries none. -#}
 <html lang="en" class="overflow-x-clip">
   {% include "layouts/partials/head/head.njk" %}
   <body class="relative text-neutral-100 isolate bg-page-graphpaper">
@@ -55,8 +52,8 @@
             class="focus:outline-none {{ main | classes }}">
         {%- set homeDoc = cms.home[0] -%}
         {{ HeroSection.render({ "id": "manifesto", "copy": value, "statements": homeDoc.statements, "buildDate": buildDate }) }}
-        {{ ImpactSection.render({ "id": "impact", "copy": impact, "statistics": collections.featuredStatistics }) }}
         {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects }) }}
+        {{ ImpactSection.render({ "id": "impact", "copy": impact, "statistics": collections.featuredStatistics }) }}
         {{ OrganizationsSection.render({ "id": "organizations", "copy": organizationsCopy, "organizations": organizations }) }}
         {{ AwardsSection.render({ "id": "awards", "copy": recognition, "awards": awards}) }}
       </main>

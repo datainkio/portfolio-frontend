@@ -34,7 +34,10 @@
 
   {#- STYLING -#}
 
-  {%- set root = {"base": "relative text-neutral-950 isolate w-full pb-[25dvh]", "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg"} -%}
+  {%- set root = {
+    "base": "relative text-neutral-950 isolate w-full pb-[25dvh]",
+    "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg"
+  } -%}
 
   {%- set figure = {"base": "m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md order-2"} -%}
 
@@ -51,7 +54,7 @@
 
   {%- set header = {
     "base": "header col-span-5 pb-2 pr-2 hover:no-underline border-dotted border-r-3 border-neutral-600",
-    "lg": "border-0 order-1"
+    "lg": "border-0 order-1 pb-4"
   } -%}
 
   {%- set heading = {
@@ -184,7 +187,12 @@
       <div class="{{ slug | classes }}">
         <span class="{{ folio | classes }}"></span>{% if slug_txt %} — {{ slug_txt }}{% endif %}
       </div>
-      <svg class="{{ registration | classes }}" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+      <svg class="{{ registration | classes }}"
+           viewBox="0 0 21 21"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1"
+           focusable="false">
         <circle cx="10.5" cy="10.5" r="6" />
         <path d="M10.5 0v21M0 10.5h21" />
       </svg>

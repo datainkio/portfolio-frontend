@@ -3,7 +3,7 @@
   {% import "molecules/printmarks.njk" as Printmarks %}
   {% import "atoms/svg/halftone.njk" as Halftone %}
 
-  {%- DATAGUARDS -%}
+  {#- DATAGUARDS -#}
   {%- set sectionId = params.id | default("impact") -%}
   {%- set heading = params.copy.heading | default("Impact") -%}
   {%- set headingId = params.headingId | default(sectionId ~ "-heading") -%}
@@ -13,7 +13,7 @@
     {%- set _ = statistics.push({ key: statistic.label, value: statistic.value, description: statistic.description }) -%}
   {%- endfor -%}
 
-  {%- STYLING -%}
+  {#- STYLING -#}
   {%- set sectionStyles = {"base": "mx-auto p-12 bg-page-graphpaper", "lg": "p-16"} -%}
 
   {%- set header = {
@@ -33,6 +33,7 @@
     "base": "prose text-neutral-200 col-span-full",
     "md": "col-span-7 col-start-5 border-l border-neutral-400 pl-6"
   } -%}
+
 
   {%- set statisticsStyles = {"base": "grid grid-cols-2 gap-4 py-4", "md": "grid-cols-4 gap-6"} -%}
   {%- set statisticsFrameStyles = {"base": "relative max-w-7xl my-8"} -%}

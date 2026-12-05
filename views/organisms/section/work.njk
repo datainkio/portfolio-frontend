@@ -19,11 +19,14 @@
   {%- set headerStyles = {
     "base": "h-dvh flex flex-col justify-center gap-4 max-lg:data-covered:opacity-0!",
     "md": "w-2/3",
-    "lg": "w-full col-span-4"
+    "lg": "w-full col-span-5"
   } -%}
   {%- set titleStyles = {"base": "text-2xl text-secondary-500", "lg": "col-span-full text-3xl"} -%}
   {%- set bodyStyles = {"base": " py-8 prose prose-invert prose-p:text-neutral-200", "lg": "col-span-full w-1/2"} -%}
-  {%- set cardStyles = {"base": "max-lg:-mx-8 max-lg:w-auto max-lg:max-w-none", "lg": "col-span-8 pl-12 mx-auto mt-[100dvh]"} -%}
+  {%- set cardStyles = {
+    "base": "max-lg:-mx-8 max-lg:w-auto max-lg:max-w-none",
+    "lg": "col-start-7 col-span-6 px-12 gap-48 mx-auto mt-[100dvh]"
+  } -%}
   {%- set footerStyles = {"base": "max-w-3xl mx-auto px-6 py-12 text-center col-span-full"} -%}
   {%- set viewAllLink = {
     "base": "font-serif text-2xl italic inline-block cta arrow-suffix text-primary-200 hover:text-primary-100"

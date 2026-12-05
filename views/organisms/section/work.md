@@ -26,9 +26,9 @@ Classified as a **component** at the atomic **organism** level based on its loca
 
 ## Industry nav disclosure
 
-There is no separate toggle button (the `directional-toggle` atom was removed). **Below `lg`** the industry list rests collapsed to its current (in-view) item, which doubles as the disclosure control — tapping the `aria-current` link expands the rest, other links navigate. The current link floats first (`max-lg:…order-first`) and shows a chevron. At `lg` and up the list rests open as a horizontal jumplink bar. Drive logic lives in [[managers.workheadermanager|WorkHeaderManager]]; see `specs/animation/work-section-navigation.animation-spec.md`.
+There is no separate toggle button (the `directional-toggle` atom was removed). **Below `lg`** the industry list rests collapsed to its current (in-view) item, which doubles as the disclosure control — tapping the `aria-current` link expands the rest, other links navigate. The current link floats first (`max-lg:…order-first`) and shows a chevron. At `lg` and up the list rests open as a horizontal jump link bar. Drive logic lives in [[managers.workheadermanager|WorkHeaderManager]]; see `specs/animation/work-section-navigation.animation-spec.md`.
 
-**Stacking:** the jumplinks `<nav>` (`sticky inset-8 z-10`) needs the explicit `z-10`. Sticky alone creates no winning stacking context, so the positioned industry-section blocks and project cards (shadow/outline, their own stacking) paint over the sticky nav and swallow pointer events on the links — the nav looks present but is unclickable. Keep `z-10` (or higher than the cards) on the nav.
+**Stacking:** the jump links `<nav>` (`sticky inset-8 z-10`) needs the explicit `z-10`. Sticky alone creates no winning stacking context, so the positioned industry-section blocks and project cards (shadow/outline, their own stacking) paint over the sticky nav and swallow pointer events on the links — the nav looks present but is un-clickable. Keep `z-10` (or higher than the cards) on the nav.
 
 ## Params
 
