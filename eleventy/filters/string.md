@@ -14,12 +14,13 @@ links:
 
 Text utilities for templates, backed by `markdown-it` and Cheerio.
 
-| Filter              | Purpose                                                                                               |
-| ------------------- | ----------------------------------------------------------------------------------------------------- |
-| `markdownify`       | Markdown → HTML (inline HTML allowed); `markdownify(true)` also gives headings ids, on `/docs/` pages |
-| `truncate(n)`       | shorten with ellipsis                                                                                 |
-| `prettify(classes)` | markdown render + inject CSS classes                                                                  |
-| `uppercase`         | UPPERCASE                                                                                             |
+| Filter              | Purpose                                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `markdownify`       | Markdown → HTML (inline HTML allowed); `markdownify(true)` also gives headings ids, on `/docs/` pages                                                       |
+| `truncate(n)`       | shorten with ellipsis                                                                                                                                       |
+| `prettify(classes)` | markdown render + inject CSS classes                                                                                                                        |
+| `dropcap(classes)`  | wrap the first visible character of text or HTML in a square, left-floated `<span>`; geometry classes are built in, pass only the look; pipe through `safe` |
+| `uppercase`         | UPPERCASE                                                                                                                                                   |
 
 ## Source
 
