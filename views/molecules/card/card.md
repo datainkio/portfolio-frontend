@@ -52,6 +52,13 @@ Card motion is choreographed and responsive to breakpoint:
 
 See [[Card.js]] for the organism controller and [[card-motion.js]] for the motion factories.
 
+## Press marks
+
+At `lg` and up the card carries printer's marks in a `[data-card-el="marks"]` layer: crop marks at the four corners, a vertical slug line, a registration mark and a colour strip, all placed against the article's edges. The layer is decorative (`aria-hidden`) and hidden below `lg`, where the article is not the sheet.
+
+- **Slug line:** a two-digit number, then the `slug` param. Without `slug` it falls back to the first name in `byline`. [[project.njk]] passes the project's industry.
+- **Number:** a CSS counter named `project`. [[project-cards.njk]] resets it on the list and increments it on each item, so a card rendered outside that list shows `00`.
+
 ## Role in the System
 
 Classified as a **component** at the atomic **molecule** level based on its location under `views/`.

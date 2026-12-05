@@ -9,6 +9,7 @@
   {%- set description = params.description | default(project.abstract) | default("") -%}
   {%- set roles = params.roles | default((project.rolesTitles or []) | join(", ")) -%}
   {%- set activities = params.activities | default((project.activityTitles or []) | join(", ")) -%}
+  {%- set slug = params.slug | default(project.industry) | default("") -%}
   {%- set client = (project.organization or []) | join(", ", "title") -%}
   {%- set meta = params.meta | default([
     { key: "Deliverables", value: activities }
@@ -23,6 +24,7 @@
     description: description,
     meta: meta,
     styles: params.styles,
-    eager: params.eager
-  }) }}
+    eager: params.eager,
+    slug: slug
+    }) }}
 {% endmacro %}
