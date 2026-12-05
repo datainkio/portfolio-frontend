@@ -4,6 +4,7 @@
   {% import "molecules/section/industry-section.njk" as IndustrySection %}
   {% import "atoms/cta.njk" as CTA %}
 
+  {#- DATAGUARDS -#}
   {%- set sectionId = params.id | default("work") -%}
   {%- set heading = params.copy.heading | default("Work") -%}
   {%- set body = params.copy.body | default("<p>Oh noes! Content missing for the work section.</p>") -%}
@@ -11,55 +12,38 @@
   {%- set headingId = params.headingId | default(sectionId) -%}
   {%- set buildDate = params.buildDate -%}
   {%- set industries = params.projects | groupBy("industry") | default([]) -%}
-
   {%- set groupProjects = params.groupProjects | default(false) -%}
 
-  {%- set sectionStyles = {"base": "mx-auto [&>p]:prose [&>p]:text-neutral-200"} -%}
-
-  {%- set header = {"base": "content-end grid grid-cols-1 px-6"} -%}
-
-  {%- set title = {
-    "base": "col-span-full basis-full text-secondary-500 font-display font-light text-5xl",
-    "md": "text-6xl",
-    "lg": "text-7xl"
+  {#- STYLING -#}
+  {%- set sectionStyles = {"base": "[&>p]:prose [&>p]:text-neutral-200", "lg": "grid grid-cols-12"} -%}
+  {%- set headerStyles = {
+    "base": "h-dvh flex flex-col justify-center gap-4 max-lg:data-covered:opacity-0!",
+    "md": "w-2/3",
+    "lg": "w-full col-span-4"
   } -%}
-
-  {#- Body copy (serialized Portable Text: one or more <p>). Sits between the header and the
-      project list, in the list's column (max-w-3xl, centred). It is outside the <header>
-      on purpose: WorkTriggers pins the header, and the body should scroll away with the
-      page. The wrapper is a <div> because the body is several sibling paragraphs that need
-      one prose/column box and no sectioning element fits. -#}
-  {%- set bodyStyles = {"base": " max-w-7xl px-6 py-8 prose prose-invert prose-p:text-neutral-200", "lg": "w-1/2"} -%}
-
-  {%- set nav = {
-    "print": "hidden",
-    "base": "w-full sticky top-8 z-10 bg-neutral-950 shadow-[0px_4px_8px_0px_color-mix(in_oklab,var(--color-black)_25%,transparent)]",
-    "sm": ""
+  {%- set titleStyles = {"base": "text-2xl text-secondary-500", "lg": "col-span-full text-3xl"} -%}
+  {%- set bodyStyles = {"base": " py-8 prose prose-invert prose-p:text-neutral-200", "lg": "col-span-full w-1/2"} -%}
+  {%- set cardStyles = {"base": "max-lg:-mx-8 max-lg:w-auto max-lg:max-w-none", "lg": "col-span-8 pl-12 mx-auto mt-[100dvh]"} -%}
+  {%- set footerStyles = {"base": "max-w-3xl mx-auto px-6 py-12 text-center col-span-full"} -%}
+  {%- set viewAllLink = {
+    "base": "font-serif text-2xl italic inline-block cta arrow-suffix text-primary-200 hover:text-primary-100"
   } -%}
-
-  {#- "View all" link after the last project card, in the list's column. It leads
-      to the work landing page and carries no data-projects-el hook, so the card
-      choreography leaves it at rest. Label styling follows the card CTA
-      (serif, italic). -#}
-  {%- set viewAllStyles = {"base": "max-w-3xl mx-auto px-6 py-12 text-center"} -%}
-  {%- set viewAllLink = {"base": "font-serif text-2xl italic inline-block cta arrow-suffix text-primary-200 hover:text-primary-100"} -%}
 
   <section id="{{ sectionId }}"
            class="{{ [sectionStyles, params.classes] | classes }}"
            aria-labelledby="{{ headingId }}"
            data-scroll-section>
 
-    <header data-projects-el="header" class="{{ header | classes }}">
+    <header data-projects-el="header" class="{{ headerStyles | classes }}">
       <h2 id="{{ headingId }}"
           data-projects-el="heading"
-          class="{{ title | classes }}">{{ heading }}</h2>
+          class="{{ titleStyles | classes }}">{{ heading }}</h2>
+      {{ body | safe }}
     </header>
-    {%- if body %}
-      <div class="{{ bodyStyles | classes }}">{{ body | safe }}</div>
-    {%- endif %}
-    {{ ProjectCards.render({ projects: params.projects, classes: "w-full" }) }}
-    <footer class="{{ viewAllStyles | classes }}">
+    {{ ProjectCards.render({ projects: params.projects, classes: cardStyles | classes }) }}
+    <footer class="{{ footerStyles | classes }}">
       {{ CTA.render({ text: "View all work", url: "/work/", classes: viewAllLink | classes }) }}
     </footer>
   </section>
+
 {% endmacro %}
