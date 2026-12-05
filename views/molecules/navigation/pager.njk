@@ -28,9 +28,11 @@ Params:
 {%- set titleStyles = "text-neutral-100" -%}
 {%- set metaStyles = "text-sm text-neutral-400" -%}
 {%- set iconStyles = "shrink-0 self-center text-neutral-400" -%}
+{#- `next` is flex-row-reverse, which also reverses the main axis: its start
+    is the right edge, so justify-start is what sets it flush right. -#}
 {%- set sides = [
   { key: "previous", label: "Previous", rel: "prev", icon: "chevron-left", align: "justify-start text-left", order: "" },
-  { key: "next", label: "Next", rel: "next", icon: "chevron-right", align: "justify-end text-right", order: "flex-row-reverse" }
+  { key: "next", label: "Next", rel: "next", icon: "chevron-right", align: "justify-start text-right", order: "flex-row-reverse" }
 ] -%}
 
 {#- One neighbour cell; `extra` is the caller's styles.link. -#}
