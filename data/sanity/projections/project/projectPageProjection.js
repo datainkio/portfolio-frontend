@@ -57,6 +57,17 @@ export const PROJECT_PAGE_PROJECTION = groq`{
     "caption": image.caption,
     "asset": image.asset->{url, metadata{dimensions, lqip}}
   },
+  "featuredVideo": featuredVideo->{
+    alt,
+    caption,
+    videoUrl,
+    "url": video.asset->url,
+    "mimeType": video.asset->mimeType,
+    "poster": poster->{
+      "url": image.asset->url,
+      "alt": image.alt
+    }
+  },
   externalLink,
   caseStudyUrl,
   "seo": seo{

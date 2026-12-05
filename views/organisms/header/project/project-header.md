@@ -22,10 +22,10 @@ Macro that renders the project page's `<header>`: the industry caption, the `h1`
 {{ ProjectHeader.render({ project: project }) }}
 ```
 
-| Param     | Type                      | Required | Description |
-| --------- | ------------------------- | -------- | ----------- |
-| `project` | object                    | Yes      | Project page object. Reads `industry.title`, `title`, `abstract`, `featuredImage`. |
-| `classes` | string \| variant map \| array | No | Appended to the `<header>` root. |
+| Param     | Type                           | Required | Description                                                                                         |
+| --------- | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| `project` | object                         | Yes      | Project page object. Reads `industry.title`, `title`, `abstract`, `featuredImage`, `featuredVideo`. |
+| `classes` | string \| variant map \| array | No       | Appended to the `<header>` root.                                                                    |
 
 Follows the [Component API spec](../../../../specs/views/component-api.views-spec.md).
 
@@ -35,3 +35,11 @@ Follows the [Component API spec](../../../../specs/views/component-api.views-spe
 - Imports: [[media.njk|molecules/figure/media.njk]] (featured image)
 
 Project metadata and the STAR summary render at page level in `project.njk`, not in this header.
+
+## Featured media
+
+The header shows the project's video when `featuredVideo` has a `url` (uploaded file) or a `videoUrl` (external), and the featured image otherwise (2026-12-05). Both go through [[media.njk]], which gives video precedence.
+
+- The video has controls, starts muted and does not autoplay, so it needs no reduced-motion branch. `preload="none"` keeps the file from loading until the visitor plays it.
+- The poster is the video's own poster, else the featured image, requested at 1600px wide.
+- `alt` and `caption` come from the featured image first, then from the video record.
