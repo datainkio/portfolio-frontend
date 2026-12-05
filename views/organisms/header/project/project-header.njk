@@ -28,8 +28,9 @@
     </section>
 
     {#- Featured media: the project's video when it has one, else its image.
-        Media gives video precedence, shows it with controls and does not
-        autoplay; the poster is the video's own, else the featured image. -#}
+        Media gives video precedence and plays it muted and looped while it
+        is in view, with controls; the poster is the video's own, else the
+        featured image. -#}
     {%- set featuredImage = params.project.featuredImage -%}
     {%- set featuredVideo = params.project.featuredVideo or {} -%}
     {%- set videoSrc = featuredVideo.url or featuredVideo.videoUrl -%}
@@ -39,7 +40,8 @@
       {%- set video = {
         "src": videoSrc,
         "poster": (posterSrc | imageUrl({w: 1600})) if posterSrc else "",
-        "mimeType": featuredVideo.mimeType
+        "mimeType": featuredVideo.mimeType,
+        "autoplay": true
       } -%}
     {%- endif -%}
     {{ Media.render({

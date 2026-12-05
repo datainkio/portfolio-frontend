@@ -79,6 +79,13 @@ export const observeInViewVideos = (
           observer.unobserve(video);
           return;
         }
+        // A video that is not motion-optional is content, so under reduced
+        // motion it still gets its src and can be played from its controls,
+        // but nothing starts it.
+        if (reducedMotion) {
+          observer.unobserve(video);
+          return;
+        }
         // Muted + playsinline, so autoplay policy allows this; a refusal
         // just leaves the poster up. AbortError is not a refusal: the video
         // left the viewport before play() resolved and the pause() above
