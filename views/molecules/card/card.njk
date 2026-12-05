@@ -3,7 +3,7 @@
 {% import "molecules/stats/stats.njk" as Details %}
 {% macro render(params = {}) %}
 
-  {#- Data guards -#}
+  {#- DATA GUARDS -#}
   {%- set title = params.title -%}
   {%- set headingLevel = params.headingLevel | default(3) -%}
   {%- set description_txt = params.description -%}
@@ -26,11 +26,11 @@
   {%- set posterSrc = (video and video.poster and video.poster.url) or imageSrc -%}
   {%- set hasMedia = imageSrc or videoSrc -%}
 
-  {#- Styling -#}
+  {#- STYLING -#}
 
-  {%- set root = {"base": "relative text-neutral-950 isolate w-full pb-[25dvh]", "lg": "p-4"} -%}
+  {%- set root = {"base": "relative text-neutral-950 isolate w-full pb-[25dvh]", "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg"} -%}
 
-  {%- set figure = {"base": "bg-primary-900 m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md"} -%}
+  {%- set figure = {"base": "m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md order-2"} -%}
 
   {%- set imageCSS = {"base": "w-full h-full object-cover object-center"} -%}
   {%- set imageSrc = imageSrc | imageUrl({w: 1020}) -%}
@@ -38,18 +38,18 @@
   {%- set body = {
     "base": "shadow-lg grid grid-cols-6 inner-border px-6 py-6 m-4 mb-8 relative z-10 content-end bg-neutral-100",
     "md": "max-w-xl  ml-auto mr-4",
-    "lg": "mr-[-4rem]"
+    "lg": "contents"
   } -%}
 
   {%- set eyebrow = {"base": "eyebrow text-xs uppercase tracking-wide col-span-full m-0", "lg": "text-sm"} -%}
 
   {%- set header = {
     "base": "header col-span-5 pb-2 pr-2 hover:no-underline border-dotted border-r-3 border-neutral-600",
-    "lg": "border-0"
+    "lg": "border-0 order-1"
   } -%}
 
   {%- set heading = {
-    "base": "text-neutral-950 text-xl leading-6 font-display mt-1",
+    "base": "text-slate-900 text-xl leading-6 font-display mt-1",
     "sm": "text-3xl",
     "md": "text-xl leading-6",
     "xl": "text-2xl leading-6"
@@ -57,14 +57,14 @@
 
   {%- set byline = {"base": "byline text-sm font-display"} -%}
 
-  {%- set description = {"base": "sr-only col-span-full", "lg": "pb-4 not-sr-only"} -%}
+  {%- set description = {"base": "sr-only col-span-full", "lg": "prose text-bold pb-4 not-sr-only order-3 pt-4"} -%}
 
   {%- set stats = {"base": "col-span-full text-neutral-950 sr-only"} -%}
 
   {%- set footer = {
     "base": "my-auto px-4",
     "md": "px-2",
-    "lg": "w-full col-span-full border-dotted border-t-3 border-neutral-600"
+    "lg": "w-full col-span-full border-dotted border-t-3 border-neutral-600 order-4"
   } -%}
 
   {%- set linky = {

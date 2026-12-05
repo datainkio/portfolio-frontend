@@ -47,7 +47,7 @@ The `<video>` ships with no `src` — only `data-src` plus `data-defer-video`, h
 Card motion is choreographed and responsive to breakpoint:
 
 - **base–md**: sticky figure (sticky.js) — the figure pins to the viewport while the body scrolls over it
-- **lg+**: parallax (parallax.js) — subtle vertical parallax between body and figure, body moves 12% upward on scroll while figure remains at default speed
+- **lg+**: static (default scrolling) — no card motion; the parallax variant (parallax.js) stays selectable through `?cardVariant=parallax`. Visually the card reads as one panel in the order header, figure, description, footer: the body is `lg:contents` and the children are ordered with `lg:order-*` classes on the article's flex column, without changing the DOM.
 - **reduced motion**: all motion disabled; card renders from CSS alone
 
 See [[Card.js]] for the organism controller and [[card-motion.js]] for the motion factories.
