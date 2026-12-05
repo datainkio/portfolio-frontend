@@ -1,6 +1,7 @@
 {% import "molecules/stats/stats.njk" as stats %}
 {% import "molecules/list/project-orgs.njk" as ProjectOrgs %}
 {% macro render(params = {}) %}
+  {#- DATAGUARDS -#}
   {%- set project = params.project -%}
   {#- Award organizations -#}
   {%- set awardOrgsValue -%}
@@ -23,6 +24,14 @@
   {#- Industry -#}
   {%- set industryValue = project.industry.title if project.industry else "" -%}
 
+  {#- STYLES -#}
+  {%- set styles = {
+    "item": params.styles.item | default("flex-col-reverse justify-end"),
+    "term": params.styles.term | default("text-sm text-neutral-200"),
+    "value": params.styles.value | default("font-display text-lg text-primary-200"),
+    "description": params.styles.description | default("order-first text-xs text-neutral-400")
+    } -%}
+
   {#- Block-captured values are already escaped; `| safe` stops stats.njk escaping them again (`&amp;amp;`). -#}
   {%- set metadataStats = [
     { key: "Clients/Partners", value: ProjectOrgs.render({ orgs: project.organization}) },
@@ -31,6 +40,6 @@
     { key: "Deliverables", value: activitiesValue | safe if project.activities else "" },
     { key: "Recognition (Summary)", value: awardOrgsValue | safe if project.awards else "" }
     ] -%}
-  {{ stats.render({ stats: metadataStats, classes: params.classes, styles: params.styles, aria: params.aria }) }}
+  {{ stats.render({ stats: metadataStats, classes: params.classes, styles: styles, aria: params.aria }) }}
 
 {% endmacro %}

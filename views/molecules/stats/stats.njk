@@ -1,11 +1,11 @@
 {% macro render(params = {}) %}
   {%- set stats = params.stats | default([]) -%}
   {%- set styles = {
-    "item": "flex-col-reverse justify-end",
-    "term": "text-sm text-neutral-200",
-    "value": "font-display font-light text-3xl text-primary-200 md:text-5xl",
-    "description": "order-first text-xs text-neutral-400"
-  } -%}
+    "item": params.styles.item | default("flex-col-reverse justify-end"),
+    "term": params.styles.term | default("text-sm text-neutral-200"),
+    "value": params.styles.value | default("font-display font-light text-3xl text-primary-200 md:text-5xl"),
+    "description": params.styles.description | default("order-first text-xs text-neutral-400")
+    } -%}
   <dl class="{{ params.classes | classes }}"
       aria-label="{{ params.aria | default("Metadata") }}">
     {% for item in stats %}
