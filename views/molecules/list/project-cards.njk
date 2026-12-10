@@ -1,8 +1,11 @@
 {% import "molecules/card/project.njk" as Card %}
 {% macro render(params = {}) %}
   {#- The `project` counter numbers the cards; each card's slug line prints it. -#}
-  {%- set list = {"base": "max-w-3xl mx-auto grid gap-y-[75dvh] gap-x-4 [counter-reset:project]", "lg": "gap-12"} -%}
-  {%- set item = {"base": "last:pb-[75dvh] [counter-increment:project]", "lg": "last:pb-0"} -%}
+  {%- set list = {
+    "base": "max-w-3xl mx-auto grid gap-y-[75dvh] gap-x-4 [counter-reset:project]",
+    "lg": "mx-0 pl-12 max-w-none gap-y-16 grid-cols-12"
+  } -%}
+  {%- set item = {"base": "last:pb-[75dvh] [counter-increment:project]", "lg": "col-span-7 even:col-start-5 last:pb-0"} -%}
   <ul data-projects-el="list"
       class="{{ [params.classes, list] | classes }}">
     {%- for project in params.projects -%}

@@ -1,6 +1,6 @@
 {% import "molecules/list/project-cards.njk" as ProjectCards %}
 {% macro render(params = {}) %}
-  {%- set section = {"base": "grid grid-cols-1 items-start my-48"} -%}
+  {%- set section = {"base": "grid grid-cols-1 items-start first:my-48"} -%}
   {#- hyphens-auto + break-words: single long words ("Uncategorized",
       "Documentary") overflow the narrow column at text-5xl. Overflow widens
       the mobile layout viewport, which pushes fixed UI such as the industry
