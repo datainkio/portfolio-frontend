@@ -256,7 +256,7 @@ export default class BackgroundVideo extends AbstractSection {
    * re-applies the pose in _applyResponsiveLifecycle.
    *
    * The video and `gel_video` sit at full visibility inside a clip-path;
-   * the intro pops cells into it right to left (or the clip is removed on
+   * the intro pops cells into it left to right (or the clip is removed on
    * gated paths). See BackgroundVideoAnimations._buildIntro.
    */
   _isPerspectiveTier() {

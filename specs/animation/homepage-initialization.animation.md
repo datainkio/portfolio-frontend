@@ -12,6 +12,8 @@ Note 2026-11-24: the background intro is now a progressive reveal of the video b
 
 Note 2026-11-24 (later): the cells are no longer opaque elements. The video layer (video, pixelator and gels) sits inside `[data-video-grid]`, which is clipped with a `clip-path` polygon of the revealed cells; where it is not yet revealed nothing of the background is drawn and the `<body>` graph paper shows through. Cells pop in with no fade.
 
+Note 2026-12-10: the cells now reveal left to right, not right to left as the notes above say.
+
 The role of the homepage initialization sequence is to deliver a seamless, cinematic transition from empty page to a fully populated, animated, designed home page.
 
 From a system perspective, the landing experience is defined by loading assets and initializing the choreography for the page. Visual and motion design respond to initialization events by establishing a cinematic flow from one state to another.

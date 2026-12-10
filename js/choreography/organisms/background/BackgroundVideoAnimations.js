@@ -57,10 +57,10 @@ export default class BackgroundVideoAnimations extends AbstractSectionAnimations
   /**
    * Snap the video and `gel_video` visible at time 0 (they are clipped away, and
    * this overrides GelAnimationManager's parking of the gel at autoAlpha 0),
-   * then pop the grid's cells open in the clip-path: columns right to left,
+   * then pop the grid's cells open in the clip-path: columns left to right,
    * cells in random order within a column (shuffled at build), `cellStagger`
    * apart, each column starting `triggerAfterCells x cellStagger` after the one
-   * to its right (BACKGROUND_GRID_REVEAL). The revealed set is derived from the
+   * to its left (BACKGROUND_GRID_REVEAL). The revealed set is derived from the
    * timeline's current time in onUpdate, so a jump is as correct as a play.
    * Without a grid the intro is just the snap, so it still completes. Built at
    * construction, outside any gsap.matchMedia context.
@@ -73,15 +73,14 @@ export default class BackgroundVideoAnimations extends AbstractSectionAnimations
     const { columns, rows, cellStagger, triggerAfterCells } =
       BACKGROUND_GRID_REVEAL;
     const columnOffset = triggerAfterCells * cellStagger;
-    // Each cell with the time it pops. Columns right to left; the rows of a
+    // Each cell with the time it pops. Columns left to right; the rows of a
     // column in an order fixed at build.
     this._cellTimes = [];
     let lastTime = 0;
-    for (let step = 0; step < columns; step += 1) {
-      const col = columns - 1 - step;
+    for (let col = 0; col < columns; col += 1) {
       const order = gsap.utils.shuffle(Array.from({ length: rows }, (_, r) => r));
       order.forEach((row, k) => {
-        const time = step * columnOffset + k * cellStagger;
+        const time = col * columnOffset + k * cellStagger;
         this._cellTimes.push({ col, row, time });
         lastTime = Math.max(lastTime, time);
       });

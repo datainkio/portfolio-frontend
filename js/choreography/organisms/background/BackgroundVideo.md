@@ -1,5 +1,5 @@
 ---
-description: Background video section controller — owns the fullscreen video's playback and broadcasts its playstate as video:media:* events, and holds the section in its static two-point perspective rest pose from before the reveal, owning gel_video, which the intro snaps visible inside a clip-path whose cells the intro pops open right to left; the deferred src is assigned by js/preloader/deferred-videos.js, which cues this section via preloader:video:hydrated.
+description: Background video section controller — owns the fullscreen video's playback and broadcasts its playstate as video:media:* events, and holds the section in its static two-point perspective rest pose from before the reveal, owning gel_video, which the intro snaps visible inside a clip-path whose cells the intro pops open left to right; the deferred src is assigned by js/preloader/deferred-videos.js, which cues this section via preloader:video:hydrated.
 status: stable
 tags:
   - choreography
@@ -128,7 +128,7 @@ state. It replaced the hero's full-bleed gel on 2026-11-24 and is not part of th
 
 **Clip cells are the only reveal.** The video and gel are never tweened: the intro
 snaps them visible at time 0 inside the `clip-path` on `[data-video-grid]`, then pops
-cells open right to left (`BACKGROUND_GRID_REVEAL`). `revealAll()` removes the
+cells open left to right (`BACKGROUND_GRID_REVEAL`). `revealAll()` removes the
 clip on gated paths, so `_onIntroComplete` reveals nothing on the
 played path.
 
