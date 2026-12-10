@@ -10,7 +10,7 @@
   } -%}
   {%- set capStyles = {"base": "w-full col-span-full font-display text-sm text-neutral-400", "md": "p-2"} -%}
   {%- set headingStyles = {"base": "text-5xl font-display z-[2] text-neutral-100 ", "md": "p-2"} -%}
-  {%- set abstractStyles = {"base": "text-neutral-100 font-thin text-xl", "md": "p-2"} -%}
+  {%- set abstractStyles = {"base": "text-neutral-100 font-thin text-xl mb-4", "md": "p-2"} -%}
 
   {%- set imageFigureStyles = {"base": "overflow-hidden"} -%}
   {%- set imageImgStyles = {"base": "w-full h-full object-cover"} -%}
@@ -38,19 +38,19 @@
     {%- if videoSrc -%}
       {%- set posterSrc = (featuredVideo.poster and featuredVideo.poster.url) or (featuredImage and featuredImage.asset and featuredImage.asset.url) -%}
       {%- set video = {
-        "src": videoSrc,
-        "poster": (posterSrc | imageUrl({w: 1600})) if posterSrc else "",
-        "mimeType": featuredVideo.mimeType,
-        "autoplay": true
-      } -%}
+            "src": videoSrc,
+            "poster": (posterSrc | imageUrl({w: 1600})) if posterSrc else "",
+            "mimeType": featuredVideo.mimeType,
+            "autoplay": true
+            } -%}
     {%- endif -%}
     {{ Media.render({
-      image: featuredImage,
-      video: video,
-      alt: featuredVideo.alt,
-      caption: featuredVideo.caption,
-      classes: imageFigureStyles,
-      styles: imageStyles
-    }) }}
+        image: featuredImage,
+        video: video,
+        alt: featuredVideo.alt,
+        caption: featuredVideo.caption,
+        classes: imageFigureStyles,
+        styles: imageStyles
+        }) }}
   </header>
 {% endmacro %}

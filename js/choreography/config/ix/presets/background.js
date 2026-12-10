@@ -50,9 +50,9 @@ export const BACKGROUND_PERSPECTIVE = {
  * The video and `gel_video` are fully visible, clipped to the union of the
  * revealed cells of an 8 x 6 grid; the rest of the background section draws
  * nothing, so the page's graph paper shows through. Each cell pops in (no fade,
- * so no duration or ease). Columns go right to left. Within a column the cells
+ * so no duration or ease). Columns go left to right. Within a column the cells
  * pop in random order, `cellStagger` apart. A column starts
- * `triggerAfterCells` x `cellStagger` after the column to its right, so the
+ * `triggerAfterCells` x `cellStagger` after the column to its left, so the
  * columns overlap. `columns` and `rows` must match the grid in
  * sizzle-background.njk.
  *
