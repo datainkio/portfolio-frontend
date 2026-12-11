@@ -65,7 +65,7 @@
   {% endif %}
   {% if industries | length %}
     <section id="work"
-             class="col-span-full md:pt-8 lg:relative lg:z-10 "
+             class="col-span-full mx-auto md:pt-8 lg:relative lg:z-10 lg:col-span-8 lg:pl-12 "
              data-scroll-section>
       {%- for industryTitle, industryProjects in industries -%}
         {{ IndustrySection.render({ industryTitle: industryTitle, projects: industryProjects }) }}
