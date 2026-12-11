@@ -3,9 +3,9 @@
   {#- The `project` counter numbers the cards; each card's slug line prints it. -#}
   {%- set list = {
     "base": "max-w-3xl mx-auto grid gap-y-[75dvh] gap-x-4 [counter-reset:project]",
-    "lg": "mx-0 pl-12 max-w-none gap-y-16 grid-cols-12"
+    "lg": "mx-0 max-w-none gap-y-16 grid-cols-12 col-span-6"
   } -%}
-  {%- set item = {"base": "last:pb-[75dvh] [counter-increment:project]", "lg": "col-span-7 even:col-start-5 last:pb-0"} -%}
+  {%- set item = {"base": "last:pb-[75dvh] [counter-increment:project]", "lg": "col-span-10 even:col-start-3 last:pb-0"} -%}
   <ul data-projects-el="list"
       class="{{ [params.classes, list] | classes }}">
     {%- for project in params.projects -%}
