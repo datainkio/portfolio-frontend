@@ -1,6 +1,6 @@
 ---
 description: "Route definition for the /docs/ landing page, driven by the Sanity documentation_landing singleton (cms.documentationLanding)."
-layout: "layouts/landing.njk"
+layout: "templates/docs/docs.njk"
 permalink: "/docs/"
 docNo: "3.14"
 # Supplies the header label ("DOC 3.14 / Docs") and the "Docs" key that the
