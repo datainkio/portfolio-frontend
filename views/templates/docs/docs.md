@@ -25,7 +25,7 @@ Classified as a **page type** at the atomic **template** level based on its loca
 
 ## Data and Context
 
-- `collections.sitePages` filtered to records whose `navParent` is `"Docs"`, in collection order, which is the drag order set in the Studio under Documentation > Child Pages (`orderRank`, then title). Reads `title`, `url` and `abstract`. The abstract paragraph is omitted when empty.
+- `collections.sitePages` filtered to records whose `navParent` is `"Docs"`, in collection order, which is the drag order set in the Studio in the Order tab of the Documentation landing page (`orderRank`, then title). Reads `title`, `url` and `abstract`. The abstract paragraph is omitted when empty.
 - The Design page, found in `collections.all` by `url == "/docs/design/"`. Its `data.title` is the title and `data.description` is the abstract. Nothing renders if the page is not found.
 - Page copy (`title`, `pageBody`, `metaDescription`) comes from `cms.documentationLanding` via [ia/docs/index.md](../../../ia/docs/index.md).
 

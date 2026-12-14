@@ -22,7 +22,7 @@ collection.
 
 - Projection: [[projectCardProjection]]
 - Order: industries by title; the projects in each by `orderRank asc`, then title. `orderRank` is
-  the drag order set in the Studio under Projects > Project Order or Core > Projects.
+  the drag order set in the Studio in the Order tab of the Projects landing page.
 
 ## Source
 
