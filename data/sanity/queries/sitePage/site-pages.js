@@ -4,7 +4,10 @@ import { SITE_PAGE_PROJECTION } from "../../projections/sitePage/sitePageProject
 
 export const sitePagesQuery = {
   id: "sitePages",
-  description: "Every general-use site page: title, body, parent and SEO",
+  description: "Every general-use site page, in Studio drag order: title, body, parent and SEO",
   cacheDuration: process.env.SANITY_CACHE_DURATION || "1d",
-  query: groq`*[_type == "sitePage" && defined(page.slug.current)]${SITE_PAGE_PROJECTION} | order(title asc)`,
+  // `orderRank` is the drag order set in the Studio (Documentation > Child
+  // Pages). The /docs/ landing lists pages in collection order, so this sort
+  // is the order on screen. Title breaks ties between pages with no rank.
+  query: groq`*[_type == "sitePage" && defined(page.slug.current)] | order(orderRank asc, page.title asc) ${SITE_PAGE_PROJECTION}`,
 };

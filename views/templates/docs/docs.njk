@@ -2,7 +2,8 @@
 {% import "atoms/link/link.njk" as Link %}
 {#
   Documentation landing. Lists the top-level docs pages: the Sanity site pages
-  whose `navParent` is "Docs", then the static Design page. Page copy comes from
+  whose `navParent` is "Docs", in the drag order set in the Studio (the order
+  of `collections.sitePages`), then the static Design page. Page copy comes from
   the `documentationLanding` singleton via ../../../ia/docs/index.md.
 #}
 
