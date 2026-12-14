@@ -21,6 +21,8 @@ collection.
 | `projectsByIndustryQuery` | `projectsByIndustry` |
 
 - Projection: [[projectCardProjection]]
+- Order: industries by title; the projects in each by `orderRank asc`, then title. `orderRank` is
+  the drag order set in the Studio under Projects > Project Order or Core > Projects.
 
 ## Source
 
