@@ -28,7 +28,12 @@ Classified as a **component** at the atomic **molecule** level based on its loca
 | ---------- | ----- | ----------------------------------------------------------------------------------------------------------------- |
 | `projects` | array | Project records. Each renders through `molecules/card/project.njk` at heading level 4. The first card is `eager`. |
 
-Fixed design: takes no styling params. A `classes` param passed by a caller is ignored.
+`params.classes` is merged onto the `<ul>` ahead of the list's own classes; [[work.njk]] passes its `cardStyles` this way.
+
+## Layout
+
+- **Below `lg`:** one centred column, `max-w-3xl`, with `75dvh` between cards.
+- **`lg` and up:** the list is a grid item of its parent: `lg:col-span-5`, `xl:col-span-8`. Cards stack in one column with `gap-y-16`. The 12-column inner grid and the alternating offset (`col-span-10 even:col-start-3`) were removed on 2026-12-16.
 
 ## Relationships
 

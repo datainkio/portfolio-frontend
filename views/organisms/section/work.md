@@ -45,11 +45,11 @@ There is no separate toggle button (the `directional-toggle` atom was removed). 
 
 ## Layout and header pin
 
-State on 2026-12-05. The pin itself is in [[WorkTriggers.js]]; the classes here decide what it looks like.
+State on 2026-12-16. The pin itself is in [[WorkTriggers.js]]; the classes here decide what it looks like.
 
 - **Header:** `h-dvh`, content centred vertically. `WorkTriggers` pins it from the section's top reaching the viewport top to the section's bottom reaching the viewport bottom.
 - **Below `lg`:** the header and the card list stack. The list follows the full-height header, so its top is at the viewport bottom when the header pins. The cards are full-bleed: `max-lg:-mx-8` cancels the `px-8` on `<main>` in `home.njk`, and the two values must be kept equal by hand.
-- **`lg` and up:** the section is a 12-column grid, with the header in 4 columns and the list in 8. They share a grid row, so `lg:mt-[100dvh]` on the list holds it one viewport down. Its top then reaches the viewport bottom when the header pins, as it does below `lg`. Without the margin the list enters a full viewport early.
+- **`lg` and up:** the section is a 12-column grid with `gap-24`. At `lg` the header takes 6 columns and the list 5; at `xl` the header takes 4 and the list 8. The list's spans are set in [[project-cards.njk]], not here. The header and the list share a grid row. The `lg:mt-[100dvh]` that held the list one viewport down is gone, so the list starts level with the header.
 - **Covered state:** `WorkTriggers` sets `data-covered` on the header once the first project reaches the viewport top. `max-lg:data-covered:opacity-0!` hides the header below `lg`, where the cards cover it. From `lg` up it stays visible. Opacity keeps the `h2` in the accessibility tree.
 - `cardStyles` is applied to the list (`<ul>`), not to each card.
 
