@@ -1,0 +1,51 @@
+{% extends "layouts/landing.njk" %}
+{% import "atoms/link/link.njk" as Link %}
+{#
+  Documentation landing. Lists the top-level docs pages: the Sanity site pages
+  whose `navParent` is "Docs", in the drag order set in the Studio (the order
+  of `collections.sitePages`), then the static Design page. Page copy comes from
+  the `documentationLanding` singleton via ../../../ia/docs/index.md.
+#}
+
+{% block content %}
+  {{ super() }}
+
+  {#- STYLES -#}
+  {%- set listStyles = {"base": "col-span-full", "lg": "col-span-8"} -%}
+  {%- set itemStyles = {"base": "space-y-2 py-6 border-b border-neutral-700"} -%}
+  {%- set titleStyles = {"base": "font-display text-2xl text-neutral-100", "md": "text-3xl"} -%}
+  {%- set abstractStyles = {"base": "max-w-[68ch] text-neutral-300"} -%}
+
+  {#- DISPLAY -#}
+  <ul class="{{ listStyles | classes }}" role="list" aria-label="Documentation pages">
+    {%- for sitePage in collections.sitePages -%}
+      {%- if sitePage.navParent == "Docs" -%}
+        <li>
+          <article class="{{ itemStyles | classes }}">
+            <h2 class="{{ titleStyles | classes }}">
+              {{ Link.render({ url: sitePage.url, text: sitePage.title, classes: "hover:underline underline-offset-4" }) }}
+            </h2>
+            {%- if sitePage.abstract -%}
+              <p class="{{ abstractStyles | classes }}">{{ sitePage.abstract }}</p>
+            {%- endif -%}
+          </article>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+    {#- Design: the static page, found by URL. Rendered inside the loop because a {% set %} in a loop does not leak out. -#}
+    {%- for entry in collections.all -%}
+      {%- if entry.url == "/docs/design/" -%}
+        <li>
+          <article class="{{ itemStyles | classes }}">
+            <h2 class="{{ titleStyles | classes }}">
+              {{ Link.render({ url: entry.url, text: entry.data.title, classes: "hover:underline underline-offset-4" }) }}
+            </h2>
+            {%- if entry.data.description -%}
+              <p class="{{ abstractStyles | classes }}">{{ entry.data.description }}</p>
+            {%- endif -%}
+          </article>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{% endblock content %}

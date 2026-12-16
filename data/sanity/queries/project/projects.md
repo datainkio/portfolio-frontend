@@ -24,6 +24,9 @@ collection.
 - Filter: only projects with an `industry` reference. A project without one is left out of every
   listing built from this collection (the homepage Work section, `/work/`, the site map's industry
   links). Its detail page still builds, from the project-pages query.
+- Order: `orderRank asc`, then title. `orderRank` is the drag order set in the Studio in the
+  Order tab of the Projects landing page (`@sanity/orderable-document-list`). Views that group
+  by industry keep this order inside each group.
 
 ## Source
 

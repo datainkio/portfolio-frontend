@@ -21,6 +21,6 @@ export const projectsByIndustryQuery = {
     "projects": *[
       _type == "project" &&
       ^._id == industry._ref
-    ]${PROJECT_CARD_PROJECTION} | order(page.title asc)
+    ] | order(orderRank asc, page.title asc) ${PROJECT_CARD_PROJECTION}
   } | order(title asc)[0...5]`,
 };
