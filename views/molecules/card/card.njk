@@ -36,7 +36,8 @@
 
   {%- set root = {
     "base": "relative text-neutral-950 isolate w-full pb-[25dvh]",
-    "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg"
+    "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg",
+    "xl": "grid grid-cols-2 gap-4"
   } -%}
 
   {%- set figure = {"base": "m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md order-2"} -%}
@@ -66,7 +67,7 @@
 
   {%- set byline = {"base": "byline text-sm font-display"} -%}
 
-  {%- set description = {"base": "sr-only col-span-full", "lg": "prose text-bold pb-4 not-sr-only order-3 pt-4"} -%}
+  {%- set description = {"base": "sr-only col-span-full", "lg": "font-bold p-4 not-sr-only order-3", "xl": "col-span-1 pt-0 pl-4"} -%}
 
   {%- set stats = {"base": "col-span-full text-neutral-950 sr-only"} -%}
 

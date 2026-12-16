@@ -25,6 +25,7 @@
     fetched in CORS mode, and the CDN only allows the project's listed origins. -#}
 {%- set pageVideoMask = (pageVideo.mask | localAsset) if (pageVideo and pageVideo.mask) else null -%}
 
+{%- set sectionStyles = {"base": "col-span-full mx-auto", "md": "pt-8", "lg": "relative z-10 pl-12"} -%}
 {#- The figure is the 9:16 frame. Its width cap holds its height to 100dvh
     (height = width × 16/9). It doesn't clip: the video scales past it from
     the top-right corner, growing left and down, and -z-10 keeps the overflow
@@ -64,9 +65,7 @@
     </figure>
   {% endif %}
   {% if industries | length %}
-    <section id="work"
-             class="col-span-full mx-auto md:pt-8 lg:relative lg:z-10 lg:col-span-8 lg:pl-12 "
-             data-scroll-section>
+    <section id="work" class="{{ sectionStyles | classes }}" data-scroll-section>
       {%- for industryTitle, industryProjects in industries -%}
         {{ IndustrySection.render({ industryTitle: industryTitle, projects: industryProjects }) }}
       {%- endfor -%}
