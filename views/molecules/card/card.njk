@@ -35,23 +35,26 @@
   {#- STYLING -#}
 
   {%- set root = {
-    "base": "relative text-neutral-950 isolate w-full pb-[25dvh]",
+    "base": "relative text-neutral-950 isolate w-full mx-auto pb-[25dvh]",
     "lg": "p-4 flex flex-col bg-neutral-100 shadow-lg",
     "xl": "grid grid-cols-2 gap-4"
   } -%}
 
+  {#- FIGURE (IMAGE/VIDEO CONTAINER)-#}
   {%- set figure = {"base": "m-0 z-0 overflow-hidden h-dvh", "lg": "h-auto aspect-video shadow-md order-2"} -%}
-
   {%- set imageCSS = {"base": "w-full h-full object-cover object-center"} -%}
   {%- set imageSrc = imageSrc | imageUrl({w: 1020}) -%}
   {%- set videoPosterSrc = posterSrc | imageUrl({w: 1020}) -%}
+
+  {#- BODY (CONTENT CONTAINER) -#}
   {%- set body = {
     "base": "shadow-lg grid grid-cols-6 inner-border px-6 py-6 m-4 mb-8 relative z-10 content-end bg-neutral-100",
     "md": "max-w-xl  ml-auto mr-4",
     "lg": "contents"
   } -%}
 
-  {%- set eyebrow = {"base": "eyebrow text-xs uppercase tracking-wide col-span-full m-0", "lg": "text-sm"} -%}
+  {#- BODY CHILDREN -#}
+  {%- set eyebrow = {"base": "eyebrow text-xs uppercase tracking-wide col-span-full m-0 text-neutral-950", "lg": "text-sm"} -%}
 
   {%- set header = {
     "base": "header col-span-5 pb-2 pr-2 hover:no-underline border-dotted border-r-3 border-neutral-600",
@@ -67,9 +70,13 @@
 
   {%- set byline = {"base": "byline text-sm font-display"} -%}
 
-  {%- set description = {"base": "sr-only col-span-full", "lg": "font-bold p-4 not-sr-only order-3", "xl": "col-span-1 pt-0 pl-4"} -%}
+  {%- set description = {
+    "base": "sr-only col-span-full text-neutral-950",
+    "lg": "font-bold p-4 not-sr-only order-3",
+    "xl": "col-span-1 pt-0 pl-4"
+  } -%}
 
-  {%- set stats = {"base": "col-span-full text-neutral-950 sr-only"} -%}
+  {%- set stats = {"base": "col-span-full sr-only"} -%}
 
   {%- set footer = {
     "base": "my-auto px-4",
@@ -77,6 +84,7 @@
     "lg": "w-full col-span-full border-dotted border-t-3 border-neutral-600 order-4"
   } -%}
 
+  {#- CTA -#}
   {%- set linky = {
     "base": "font-serif text-2xl italic inline-block cta",
     "sm": "arrow-suffix",
@@ -85,8 +93,7 @@
 
   {#- PRESS MARKS: crop marks, slug line, registration mark, color strip.
       Everything is positioned against the root's edges, which at lg are the
-      trim of the paper sheet. Below lg the root is not the sheet, so the
-      whole layer stays hidden. -#}
+      trim of the paper sheet. Below lg the whole layer stays hidden. -#}
   {%- set marks = {"base": "hidden", "lg": "block absolute inset-0 pointer-events-none"} -%}
 
   {#- Crop marks: 14px hairlines, 5px clear of each corner, in the paper color. -#}
@@ -111,7 +118,6 @@
   {%- set folio = {"base": "before:content-[counter(project,decimal-leading-zero)]"} -%}
 
   {%- set registration = {"base": "absolute right-full top-1/2 -translate-y-1/2 mr-[5px] w-[21px] h-[21px] text-[#f64c0b]"} -%}
-
   {%- set strip = {"base": "absolute right-full bottom-5 mr-3 flex flex-col gap-0.5"} -%}
   {%- set swatch = {"base": "block w-2 h-2"} -%}
   {%- set patches = ["bg-[#f64c0b]", "bg-neutral-100", "bg-neutral-300", "bg-neutral-400", "bg-neutral-600"] -%}
@@ -180,7 +186,7 @@
 
     </div>
 
-    {#- Press marks. Decorative, so hidden from AT. -#}
+    {#- DECORATION -#}
     <div data-card-el="marks" aria-hidden="true" class="{{ marks | classes }}">
       {%- for placement in crops %}
         <span class="{{ crop | classes }} {{ placement }}"></span>
