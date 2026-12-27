@@ -3,21 +3,19 @@
 {#
   General-use page.
   Data: paginated from `collections.sitePages`, aliased as `sitePage`
-  (see ../../../ia/site-page.md).
-  Shape produced by `frontend/data/sanity/transforms/sitePage.js` + `sitePageProjection.js`.
-  Contract: content-model/documents/pages/sitePage.md
 #}
 
 {# ─── Styles ──────────────────────────────────────────────────────────────── #}
-{%- set titleStyles = {"base": "font-display text-4xl text-neutral-100", "md": "text-6xl"} -%}
 {%- set abstractStyles = {"base": "max-w-[68ch] text-xl text-neutral-100"} -%}
-{%- set bodyStyles = {"base": "prose prose-invert prose-a:text-primary-400 prose-headings:text-neutral-100 max-w-[68ch] text-neutral-100"} -%}
+{%- set bodyStyles = {
+  "base": "mb-24 prose prose-invert prose-h2:border-b prose-h2:border-neutral-100 prose-h2:pb-2 prose-h2:mb-4 prose-h3:mb-2 prose-h2:text-primary-300 max-w-[68ch]"
+} -%}
 
 {% block content %}
   <article class="space-y-12">
     <header class="space-y-6">
       {{ Breadcrumbs.render({ trail: sitePage.trail }) }}
-      <h1 class="{{ titleStyles | classes }}">{{ sitePage.title }}</h1>
+      <h1>{{ sitePage.title }}</h1>
       {%- if sitePage.abstract -%}
         <p class="{{ abstractStyles | classes }}">{{ sitePage.abstract }}</p>
       {%- endif -%}
@@ -25,7 +23,9 @@
 
     {#- BODY (Portable Text → HTML, prepared by transform) -#}
     {%- if sitePage.bodyHtml -%}
-      <section class="{{ bodyStyles | classes }}" aria-label="Page content">{{ sitePage.bodyHtml | safe }}</section>
+      <section class="{{ bodyStyles | classes }}" aria-label="Page content">
+        {{ sitePage.bodyHtml | safe }}
+      </section>
     {%- endif -%}
   </article>
 {% endblock content %}

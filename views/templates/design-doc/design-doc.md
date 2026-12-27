@@ -37,8 +37,8 @@ that grows with the square of the run: about 40 s of a docs build. The layout
 captures the nav and passes it through `squeezeWhitespace`, which leaves the
 minified page unchanged.
 
-`sidebarAfter` being set (or not) is what turns the third column on or off
-in `cols-3.njk` — a page with no `componentDoc` has nothing to put there.
+`layoutSidebarAfter` being set (or not) is what turns the third column on or off
+in `base.njk` — a page with no `componentDoc` has nothing to put there.
 `main` itself carries `prose prose-invert` (`max-w-none`, so specimens can
 run full width); markup that isn't prose (`dl`s, the specimen frames, both
 asides) is marked `not-prose` so the typography plugin doesn't restyle it.
@@ -154,5 +154,5 @@ inContext:
 - The frame is `transform-gpu`, which makes it the containing block for `position: fixed` descendants, so drawers and fixed headers stay inside it.
 - Specimens render without the choreography bundle, which docs pages don't load. A component that starts hidden and waits for motion to reveal it renders in its initial state here.
 - Components that emit an `id` should get a unique one per specimen, because the header and footer already render on the page.
-- `cols-3.njk`'s own `{% if sidebarAfter %}<aside>` block at its top level never renders when a template `{% extends %}` it — Nunjucks only runs what a child's blocks call. The `<aside>` that actually renders is `base.njk`'s, gated by the same top-level `{% if sidebarAfter %}` there; setting `sidebarAfter` in a template anywhere in the extends chain reaches it, because Nunjucks shares one template context across `{% extends %}`.
+- The third column's `<aside>` is `base.njk`'s, gated by `{% if layoutSidebarAfter %}`. A top-level `{% set layoutSidebarAfter = … %}` in this template reaches it, because Nunjucks shares one template context across `{% extends %}`.
 - Markdown headings get ids from their text: the page content through Eleventy's markdown library, and sidecar `params` and `body` through `markdownify(true)`. Both share one per-page registry (see `eleventy/filters/string.md`). A component's `headingId` param needs to differ from its `id`, and a specimen that repeats a component needs distinct ids.

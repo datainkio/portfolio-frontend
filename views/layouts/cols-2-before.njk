@@ -1,14 +1,5 @@
 {% extends "./base.njk" %}
 {#- Grid <body>: keep the footer pinned (absolute) rather than in flow. -#}
 {% set pinFooter = true %}
-{% block bodyStyles %}grid grid-cols-12 gap-6 px-4{% endblock bodyStyles %}
-{% block mainStyles %}col-span-8 col-start-3 grid grid-cols-subgrid{% endblock mainStyles %}
-{%- set sidebarBeforeClasses = "col-span-2" -%}
-{% block content %}
-
-  {% if content %}
-    {{ content | safe }}
-  {% else %}
-    {% loremPars 3 %}
-  {% endif %}
-{% endblock %}
+{%- set layoutBodyStyles = layoutBodyStyles or "grid grid-cols-12 gap-6 px-4" -%}
+{%- set layoutMainStyles = layoutMainStyles or "col-span-8 col-start-3 grid grid-cols-subgrid" -%}

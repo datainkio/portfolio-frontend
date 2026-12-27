@@ -2,6 +2,7 @@
 description: Renders a top-level Eleventy page.
 type: template
 links:
+  - "[base](../../layouts/base.md)"
   - "[home-landing](../../organisms/header/home/home-landing.md)"
   - "[section-cap](../../molecules/section-cap.md)"
   - "[global-footer](../../organisms/footer/global-footer.md)"
@@ -21,7 +22,7 @@ links:
 
 # home.njk
 
-Renders a top-level Eleventy page. Parses header.data-preloader, first-paints, runs scripts, and owns scroll lock / aria-busy state as part of the #preloader strategy ^203e9d
+Renders a top-level Eleventy page. Extends [`layouts/base.njk`](../../layouts/base.md), which owns the `<html>` shell; this template fills the `prelude`, `content` and `scripts` blocks and sets `smoothScroll`, `layoutBodyBaseStyles`, `layoutMainBaseStyles` and `layoutMainBusy`. Parses header.data-preloader, first-paints, runs scripts, and owns scroll lock / aria-busy state as part of the #preloader strategy ^203e9d
 
 ## Template
 
@@ -39,7 +40,7 @@ Classified as a **page type** at the atomic **template** level based on its loca
 ### Preloading Roles
 
 Actual execution order. Steps 1 and 4 are `head.njk` includes; step 6 is
-`choreography-script.njk` at the end of `<body>`.
+`choreography-script.njk` at the end of `<body>`. `base.njk` also loads `js/layouts/badge.js` there, which stands down on this page because `window.__enableChoreography` is true.
 
 1. run inline session management script mid-parse — classic script in `<head>`, before `<body>` is parsed ^cfcf23
 2. `<div data-preloader>` found ^559504
@@ -52,7 +53,7 @@ Actual execution order. Steps 1 and 4 are `head.njk` includes; step 6 is
 ## Data and Context
 
 - `Background` — `sizzle-background.njk`, `{id, videoSrc, poster}`.
-- `SkipLinksNav` — `skip-links-nav.njk`, no params.
+- `SkipLinksNav` — `skip-links-nav.njk`, no params (rendered by `base.njk`).
 - `SectionCap` — `section-cap.njk`, `{title}` (preloader-state cap, not a content section).
 - `PageHeader.home_landing` — `home-landing.njk`, `{svg}` (also the preloader overlay).
 - `HeroSection` — `hero.njk`, `{id, copy}`.
@@ -61,21 +62,18 @@ Actual execution order. Steps 1 and 4 are `head.njk` includes; step 6 is
 - `OrganizationsSection` — `organizations.njk`, `{id, copy, organizations}`.
 - `AwardsSection` — `awards.njk`, `{id, copy, awards}`.
 - `ContactSection` — `contact.njk`, `{id, copy, contact}`.
-- `GlobalFooter` — `global-footer.njk`, `{classes}` — the default class string plus `absolute inset-x-0 bottom-0`; see [global-footer](../../organisms/footer/global-footer.md) § Placement for why (ScrollSmoother wrapper is fixed, so the footer is pinned to the bottom of `<body>` and `<main>` reserves its height with `pb-48`).
+- `GlobalFooter` — `global-footer.njk` (rendered by `base.njk`; `smoothScroll` gives it the pinned classes), `{classes}` — the default class string plus `absolute inset-x-0 bottom-0`; see [global-footer](../../organisms/footer/global-footer.md) § Placement for why (ScrollSmoother wrapper is fixed, so the footer is pinned to the bottom of `<body>` and `<main>` reserves its height with `pb-48`).
 - Computed at page top: `home`, `projects`, `awards`, `organizations`, `logo`, `backgroundVideo`, `backgroundPoster`.
 
 ## Relationships
 
+- Extends:
+  - [[base.njk]] (which includes dev-note, head and gtm-noscript, and renders the skip links, badge and footer)
 - Includes:
-  - [[dev-note.njk]]
-  - [[head.njk]]
-  - [[gtm-noscript.njk]]
   - [[choreography-script.njk]]
 - Imports:
   - [[home-landing.njk]]
   - [[section-cap.njk]]
-  - [[global-footer.njk]]
-  - [[skip-links-nav.njk]]
   - [[sizzle-background.njk]]
   - [[hero.njk]]
   - [[awards.njk]]
@@ -91,7 +89,8 @@ Actual execution order. Steps 1 and 4 are `head.njk` includes; step 6 is
   `bg-page-graphpaper` (`styles/backgrounds/Graphpapers.css`), declared on
   `<html>` only — the root background covers the whole canvas. `<body>` carries
   no background. The preloader overlay uses the same utility so the two can't
-  drift. `base.njk` has its own pair on its `<body>` and is unaffected.
+  drift. `base.njk`'s default `<body>` pair is replaced here through
+  `layoutBodyBaseStyles`.
 - Gel blending doesn't depend on `<body>`'s background. The gels sit in
   `#background`, which is `fixed -z-10` (and transformed on perspective tiers),
   so it forms its own stacking context, and in CSS every stacking context is an
@@ -130,8 +129,8 @@ Source, deciding _"could I maintain this — and will it make me a hero?"_
    one concrete trace (`home.njk → HeroSection.render() → molecule → atom`).
 3. **Layout contract** (at `<main class="…">`) — responsive class-map objects
    (`{base, sm, md, lg}`) piped through the `| classes` filter (config-as-data,
-   not inline soup); the standalone-document vs `extends base.njk` fork, and why
-   home is standalone (LCP control + preloader gating).
+   not inline soup); how `home.njk` extends `base.njk`, using the `prelude` block
+   and `layout*` variables for LCP control and preloader gating.
 4. **Content / CMS seam** (near first Sanity-fed section) — collections wired
    once at page top; Sanity → 11ty → Nunjucks data flow at build time, zero
    client cost.

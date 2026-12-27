@@ -40,8 +40,11 @@ Classified as a **layout** at the atomic **none** level based on its location un
 - Imports:
   - [[hanko.njk]]
 - Parent Template Blocks:
-	- mainStyles
 	- content
+	- sidebarBefore
+- Sets:
+  - `smoothScroll`
+  - `layoutMainStyles` (default; a page template can override it)
 - Likely used by:
   - Pages representing primary concepts (e.g. Case Studies, Contact, etc.)
 

@@ -16,7 +16,7 @@
   "base": "mx-4 col-span-full grid-cols-subgrid",
   "lg": "col-span-6 col-start-7 row-start-2 row-span-2 self-center"
 } %}
-{% block mainStyles %}{{ super() }} lg:grid-rows-[auto_auto_1fr]{% endblock mainStyles %}
+{%- set layoutMainExtraStyles = "lg:grid-rows-[auto_auto_1fr]" -%}
 {% block content %}
   {{ super() }}
   <ul class="{{ ulStyles | classes }}">

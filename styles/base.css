@@ -24,32 +24,39 @@
   html:has(dialog[data-badge-el][open]) {
     overflow: hidden;
   }
+
+  /* HEADINGS */
   h1 {
-    @apply font-display text-5xl text-neutral-100 hover:no-underline tracking-tight;
+    @apply font-display text-7xl text-neutral-100 hover:no-underline tracking-tight;
   }
   h2 {
-    @apply font-display text-4xl text-neutral-100 hover:no-underline tracking-tight;
+    @apply font-display text-4xl text-neutral-100 tracking-tight;
   }
   h3 {
-    @apply font-display text-3xl text-neutral-100 leading-tight hover:no-underline tracking-tight;
+    @apply font-display text-2xl text-neutral-100 leading-tight tracking-tight;
+  }
+  h4 {
+    @apply font-display text-xl text-neutral-100 leading-tight tracking-tight;
   }
 
-  h4 {
-    @apply font-display text-2xl text-neutral-100 leading-tight hover:no-underline tracking-tight;
-  }
+  /* FIGCAPTIONS */
   figcaption {
     @apply hover:no-underline text-balance leading-tight my-0 col-span-full;
   }
+
+  /* DEFINITION LISTS */
   dt {
     @apply max-w-none;
   }
   dd {
     @apply max-w-none;
   }
+
+  /* COPY */
   p {
-    @apply font-body hover:no-underline mb-4 text-lg;
+    @apply font-body prose text-neutral-100;
   }
   a {
-    @apply font-medium;
+    @apply text-primary-400 no-underline hover:underline underline-offset-4;
   }
 }

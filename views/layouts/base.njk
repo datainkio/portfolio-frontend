@@ -6,21 +6,21 @@
 {%- set brandLogoSvg = brandLogoUrl | inlineSvgFromUrl -%}
 
 <!DOCTYPE html>
-{#- overflow-x-clip on <html>: mobile browsers widen the layout viewport to
-    fit any horizontal overflow, which drops bottom-anchored fixed UI (the
-    industry drawer) below the visible screen. `clip`, unlike `hidden`, makes
-    no scroll container, so sticky and ScrollSmoother are unaffected. It has
-    to be on <html>; on <body> it doesn't stop the viewport widening. -#}
-<html lang="en" class="overflow-x-clip {{ 'debug-outlines' if runtime.debugOutlines }}">
+<html lang="en"
+      class="overflow-x-clip {{ 'debug-outlines' if runtime.debugOutlines }}">
+
+  {#- DEVELOPER NOTE -#}
   {% include "layouts/partials/dev-note/dev-note.njk" %}
+
+  {#- HEAD -#}
   {% include "layouts/partials/head/head.njk" %}
-  {% block head %}
-  {% endblock head %}
-  {#- Footer shape: in flow by default; pinned (absolute against <body>, with
-      a spacer in <main>) where the body can't be a flex column —
-      ScrollSmoother pages and layouts that make <body> a grid. -#}
+  {% block head %}{% endblock head %}
+
+  {#- FOOTER -#}
   {%- set footerInFlow = not (smoothScroll or pinFooter) -%}
-  <body class="{{ {"base": ["relative min-h-dvh bg-neutral-950 bg-graphpaper-accent-400", "flex flex-col" if footerInFlow], "sm": "", "md": "", "lg": "", "xl": ""} | classes }} {% block bodyStyles %}{% endblock bodyStyles %}">
+
+  {#- layoutBodyBaseStyles replaces the default body surface classes -#}
+  <body class="{{ (layoutBodyBaseStyles or "relative min-h-dvh bg-neutral-950 bg-graphpaper-accent-400") | classes }} {{ "flex flex-col" if footerInFlow }} {{ layoutBodyStyles | classes }}">
 
     {# GTM #}
     {% include "layouts/partials/gtm-noscript/gtm-noscript.njk" %}
@@ -28,89 +28,63 @@
     {# SKIP LINKS #}
     {{ SkipLinks.render() }}
 
-    {# BADGE — opens the site map #}
+    {#- PRELUDE — full-page layers and early scripts that precede the badge (preloader, backgrounds) -#}
+    {% block prelude %}{% endblock prelude %}
+
+    {# BADGE #}
     {{ Badge.render({ logoSvg: brandLogoSvg, pages: collections.all, projects: collections.projects, currentUrl: page.url, buildDate: buildDate, buildVersions: buildVersions }) }}
 
-    {#- SCROLLSMOOTHER WRAPPER (opt-in) — a template sets `smoothScroll = true`
-        to get the same #page-main / #page-main-content pair home.njk builds by
-        hand. ScrollSmootherManager only mounts when both ids exist; <main>
-        always carries #page-main-content (it is the skip link's target), so
-        the #page-main wrapper is the opt-in. Without it the page runs native
-        scroll and scrub-driven motion (card
-        sticky/parallax) can't be frame-locked to the compositor on mobile.
-        Opt-in rather than default because article.njk renders `sticky top-0`
-        inside <main>, which breaks inside the smoothed content. Everything
-        that must stay position: fixed (skip links, the badge, and any
-        `sidebarBefore` or `afterMain` content) sits outside
-        #page-main-content. -#}
+    {#- SCROLLSMOOTHER WRAPPER (opt-in) -#}
     {% if smoothScroll %}<div id="page-main">{% endif %}
 
-      {#- SIDEBAR BEFORE — inside #page-main, outside #page-main-content, and
-        ahead of <main> in source order, so navigation placed here is reached
-        before the content it indexes. Fixed elements are safe here for the
-        same reason they are in `afterMain`. -#}
-      {% block sidebarBefore %}
-        <nav class="{{ {"base": "", "sm": "", "md": "", "lg": "", "xl": ""} | classes }} {% block sidebarBeforeStyles %}{% endblock sidebarBeforeStyles %}"
-             data-scroll
-             data-scroll-sticky
-             data-scroll-target="main">
-          Hi there.
-          This is the sidebar content. You can replace this with your own content or remove it if you don't need a sidebar.
-        </nav>
-      {% endblock sidebarBefore %}
+      {#- SIDEBAR BEFORE -#}
+      {% block sidebarBefore %}{% endblock sidebarBefore %}
 
-
-      {#- MAIN CONTENT AREA — the skip link's target. tabindex="-1" lets the
-        ScrollSmoother hash handler (and native fragment navigation) move focus
-        here, so the next Tab continues inside <main>. -#}
+      {#- MAIN CONTENT -#}
+      {#- layoutMainBaseStyles replaces the default <main> classes; focus:outline-none always stays -#}
+      {%- set mainDefaultStyles = {"base": ["pt-6 space-y-12 max-w-6xl mx-auto px-6", "w-full flex-1" if footerInFlow else "after:block after:col-span-full after:h-48"], "sm": "", "md": "pt-8", "lg": "pt-24", "xl": ""} -%}
       <main id="page-main-content"
             tabindex="-1"
-            class="{{ {"base": ["focus:outline-none pt-6 space-y-12 max-w-6xl mx-auto px-6", "w-full flex-1" if footerInFlow else "after:block after:col-span-full after:h-48"], "sm": "", "md": "pt-8", "lg": "pt-24", "xl": ""} | classes }} {% block mainStyles %}{% endblock mainStyles %}">
-
+            {% if layoutMainBusy %}aria-busy="true"{% endif %}
+            class="focus:outline-none {{ (layoutMainBaseStyles or mainDefaultStyles) | classes }} {{ layoutMainStyles | classes }} {{ layoutMainExtraStyles | classes }}">
         {% block content %}
-          {% if content %}
-            {{ content | safe }}
-          {% else %}
-            {% loremPars 3 %}
-          {% endif %}
+          <header>
+            <h1>{{ title }}</h1>
+            {% if abstract %}
+              <aside aria-labelledby="abstract-heading">
+                <h2 id="abstract-heading">Abstract</h2>
+                {{ abstract | safe }}
+              </aside>
+            {% endif %}
+          </header>
+          {{ body | safe }}
         {% endblock content %}
 
       </main>
 
-      {#- AFTER MAIN — inside #page-main, outside #page-main-content. The slot for
-        anything that must stay position: fixed while ScrollSmoother transforms
-        <main> (see the wrapper note above). -#}
+      {#- AFTER MAIN -#}
       {% block afterMain %}
       {% endblock afterMain %}
 
       {#- SIDEBAR AFTER -#}
-      {% if sidebarAfter %}
-        <aside class="{{ {"base": "", "sm": "", "md": "", "lg": "", "xl": ""} | classes }} {% block sidebarAfterStyles %}{% endblock sidebarAfterStyles %}"
+      {% if layoutSidebarAfter %}
+        <aside class="{{ layoutSidebarAfterStyles | classes }}"
                data-scroll
                data-scroll-sticky
                data-scroll-target="main">
-          {% block sidebarAfter %}
-            Hi there. This is the sidebar content. You can replace this with your own content or remove it if you don't need a
-            sidebar.
-          {% endblock sidebarAfter %}
+          {% block sidebarAfter %}{% endblock sidebarAfter %}
         </aside>
       {% endif %}
 
-      {% if smoothScroll %}</div>{% endif %}
+      {% if smoothScroll %}
+      </div>
+    {% endif %}
 
-    {#- GLOBAL PAGE FOOTER — in normal flow. <body> is a `flex flex-col
-        min-h-dvh` column and <main> is `flex-1`, so the footer sits directly
-        under the content, or at the viewport bottom on short pages, at any
-        footer height.
-        Pinned pages (see footerInFlow) keep the old shape: ScrollSmoother fixes
-        #page-main, and a grid <body> can't push the footer down, so the footer
-        is `absolute bottom-0` against <body> and <main> reserves its height
-        with an `after:h-48` spacer (keep it >= the footer's rendered height). -#}
+    {#- GLOBAL PAGE FOOTER -#}
     {{ Footer.render({ classes: "" if footerInFlow else "absolute inset-x-0 bottom-0", year: site.year, cms: cms, pages: collections.all, currentUrl: page.url }) }}
 
     {#- SCRIPTS -#}
     <script type="module" src="/assets/js/layouts/badge.js"></script>
-
     {% block scripts %}
     {% endblock scripts %}
   </body>

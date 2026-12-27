@@ -7,11 +7,9 @@
 {%- set industries = (collections.projects | groupBy("industry") | dictsort) if (collections.projects and collections.projects.length) else [] -%}
 
 
-{% block mainStyles %}
-  {#- isolate: contains the page video's -z-10 within <main>, so it slides
-      beneath page content but never behind the page background. -#}
-  {{ { "base": "isolate pb-24 my-8 grid grid-cols-12 gap-x-8 ml-0 pr-12 max-w-[110rem]", "lg": "relative pl-64" } | classes }}
-{% endblock mainStyles %}
+{#- isolate: contains the page video's -z-10 within <main>, so it slides
+    beneath page content but never behind the page background. -#}
+{%- set layoutMainStyles = { "base": "isolate pb-24 my-8 grid grid-cols-12 gap-x-8 ml-0 pr-12 max-w-[110rem]", "lg": "relative pl-64" } -%}
 
 
 

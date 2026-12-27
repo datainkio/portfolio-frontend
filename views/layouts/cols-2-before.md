@@ -18,13 +18,15 @@ Provides a reusable page shell used by other templates via `{% extends %}`.
 
 Defines the structural shell (head/body wrappers, slots) inherited by pages.
 
+Sets `pinFooter` and default `layoutBodyStyles` / `layoutMainStyles` for a grid `<body>`; it fills no blocks.
+
 ## Role in the System
 
 Classified as a **layout** at the atomic **none** level based on its location under `views/`.
 
 ## Data and Context
 
-- `content` — referenced in the template.
+- `layoutBodyStyles`, `layoutMainStyles` — defaults; a page template can override them.
 - `docsNav` — referenced in the template.
 
 ## Relationships

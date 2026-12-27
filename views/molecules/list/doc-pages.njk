@@ -1,0 +1,35 @@
+{% import "atoms/link/link.njk" as Link %}
+{% macro render(params = {}) %}
+
+  {#- DATA GUARDS -#}
+  {%- set pages = params.pages | default([]) -%}
+  {%- set headingLevel = params.headingLevel | default(2) -%}
+
+  {#- STYLES -#}
+  {%- set listStyles = {"base": "col-span-full", "lg": "col-span-6"} -%}
+  {%- set itemStyles = {"base": "space-y-2 py-6 border-b border-neutral-700"} -%}
+  {%- set titleStyles = {"base": "font-display text-2xl text-neutral-100", "md": "text-3xl"} -%}
+  {%- set abstractStyles = {"base": "max-w-[68ch] text-neutral-300"} -%}
+
+  {#- DISPLAY -#}
+  {%- if pages.length -%}
+    <ul class="{{ [params.classes, listStyles] | classes }}"
+        role="list"
+        aria-label="{{ params.label | default('Documentation pages') }}">
+      {%- for page in pages -%}
+        {%- if page.url and page.title -%}
+          <li>
+            <article class="{{ itemStyles | classes }}">
+              <h{{ headingLevel }} class="{{ titleStyles | classes }}">
+                {{ Link.render({ url: page.url, text: page.title, classes: "hover:underline underline-offset-4" }) }}
+              </h{{ headingLevel }}>
+              {%- if page.abstract -%}
+                <p class="{{ abstractStyles | classes }}">{{ page.abstract }}</p>
+              {%- endif -%}
+            </article>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{% endmacro %}

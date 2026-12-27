@@ -9,10 +9,8 @@
     content) or `block afterMain`. -#}
 {% set smoothScroll = true %}
 
-{% block mainStyles %}
-  {#- STYLES -#}
-  {{ {"base": "mx-auto my-8 grid grid-cols-12 gap-x-8", "sm": "", "md": "", "lg": "max-w-none gap-y-12", "xl": ""} | classes }}
-{% endblock mainStyles %}
+{#- STYLES -#}
+{%- set layoutMainStyles = layoutMainStyles or {"base": "mx-auto my-8 grid grid-cols-12 gap-x-8", "sm": "", "md": "", "lg": "max-w-none gap-y-12", "xl": ""} -%}
 
 {%- block sidebarBefore -%}
 {%- endblock sidebarBefore -%}

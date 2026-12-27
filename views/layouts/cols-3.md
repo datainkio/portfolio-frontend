@@ -2,7 +2,7 @@
 description: "Provides a reusable page shell used by other templates via {% extends %}."
 type: template
 links:
-  - "[cols-2-before](cols-2-before.md)"
+  - "[base](base.md)"
 ---
 
 # Cols 3
@@ -16,7 +16,7 @@ Provides a reusable page shell used by other templates via `{% extends %}`.
 
 ## Purpose
 
-Defines the structural shell (head/body wrappers, slots) inherited by pages.
+Fills the `content` block defined by `base.njk`, sets `pinFooter`, and sets default `layoutBodyStyles` / `layoutMainStyles` to lay out a three-column grid. It adds no blocks or markup of its own.
 
 ## Role in the System
 
@@ -25,14 +25,14 @@ Classified as a **layout** at the atomic **none** level based on its location un
 ## Data and Context
 
 - `content` — referenced in the template.
-- `sidebarAfter` — referenced in the template.
+- `layoutBodyStyles`, `layoutMainStyles` — defaults; a page template can override them.
 
 ## Relationships
 
 - Extends:
-  - [[cols-2-before.njk]]
+  - [[base.njk]]
 - Likely used by:
-  - [[design-doc.njk|../templates/design-doc/design-doc.md]], for the design-system reference's third column (`sidebarAfter`)
+  - [[design-doc.njk|../templates/design-doc/design-doc.md]], for the design-system reference's third column (`layoutSidebarAfter` and the `sidebarAfter` block)
 
 ## Notes for Future Maintenance
 

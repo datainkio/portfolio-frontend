@@ -1,9 +1,8 @@
 
+{% extends "layouts/base.njk" %}
+
 {#- FUNCTIONALITY IMPORTS -#}
 {% import "organisms/status/preloader.njk" as Preloader %}
-{% import "organisms/header/badge.njk" as Badge %}
-{% import "organisms/footer/global-footer.njk" as GlobalFooter %}
-{% import "organisms/navigation/skip-links-nav.njk" as SkipLinksNav %}
 
 {#- CONTENT VIEWS -#}
 {% import "organisms/section/work.njk" as ProjectsSection %}
@@ -31,34 +30,27 @@
     pinned to the bottom of <body> — whose height ScrollSmoother sets to the
     content height — and <main> reserves that space with bottom padding.
     pb-48 must stay >= the footer's rendered height. -#}
-{%- set main = {"base": "relative flex flex-col col-span-full pb-48 px-8"} -%}
+{#- LAYOUT (read by base.njk) -#}
+{% set smoothScroll = true %}
+{%- set layoutBodyBaseStyles = "relative text-neutral-100 isolate bg-page-graphpaper" -%}
+{%- set layoutMainBaseStyles = {"base": "relative flex flex-col col-span-full pb-48 px-8"} -%}
+{%- set layoutMainBusy = true -%}
 
+{% block prelude %}
+  {{ Preloader.render({ "svg": logo }) }}
+  {% include "layouts/partials/session-management-script/session-management-script.njk" %}
+  {{ Background.render({ id: "background", videoSrc: backgroundVideo, poster: backgroundPoster }) }}
+{% endblock prelude %}
 
-<!DOCTYPE html>
-{% include "layouts/partials/dev-note/dev-note.njk" %}
-<html lang="en" class="overflow-x-clip">
-  {% include "layouts/partials/head/head.njk" %}
-  <body class="relative text-neutral-100 isolate bg-page-graphpaper">
-    {% include "layouts/partials/gtm-noscript/gtm-noscript.njk" %}
-    {{ SkipLinksNav.render() }}
-    {{ Preloader.render({ "svg": logo }) }}
-    {% include "layouts/partials/session-management-script/session-management-script.njk" %}
-    {{ Background.render({ id: "background", videoSrc: backgroundVideo, poster: backgroundPoster }) }}
-    {{ Badge.render({ logoSvg: logo, pages: collections.all, projects: collections.projects, currentUrl: page.url, buildDate: buildDate, buildVersions: buildVersions }) }}
-    <div id="page-main">
-      <main id="page-main-content"
-            tabindex="-1"
-            aria-busy="true"
-            class="focus:outline-none {{ main | classes }}">
-        {%- set homeDoc = cms.home[0] -%}
-        {{ HeroSection.render({ "id": "manifesto", "copy": value, "statements": homeDoc.statements, "buildDate": buildDate }) }}
-        {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects }) }}
-        {{ ImpactSection.render({ "id": "impact", "copy": impact, "statistics": collections.featuredStatistics }) }}
-        {{ OrganizationsSection.render({ "id": "organizations", "copy": organizationsCopy, "organizations": organizations }) }}
-        {{ AwardsSection.render({ "id": "awards", "copy": recognition, "awards": awards}) }}
-      </main>
-    </div>
-    {{ GlobalFooter.render({ classes: "absolute inset-x-0 bottom-0", year: site.year, cms: cms, pages: collections.all, currentUrl: page.url }) }}
-    {% include "layouts/partials/choreography-script/choreography-script.njk" %}
-  </body>
-</html>
+{% block content %}
+  {%- set homeDoc = cms.home[0] -%}
+  {{ HeroSection.render({ "id": "manifesto", "copy": value, "statements": homeDoc.statements, "buildDate": buildDate }) }}
+  {{ ProjectsSection.render({ "id": "work", "copy": work, "projects": projects }) }}
+  {{ ImpactSection.render({ "id": "impact", "copy": impact, "statistics": collections.featuredStatistics }) }}
+  {{ OrganizationsSection.render({ "id": "organizations", "copy": organizationsCopy, "organizations": organizations }) }}
+  {{ AwardsSection.render({ "id": "awards", "copy": recognition, "awards": awards}) }}
+{% endblock content %}
+
+{% block scripts %}
+  {% include "layouts/partials/choreography-script/choreography-script.njk" %}
+{% endblock scripts %}
