@@ -3,8 +3,11 @@ description: "Route definition for the /docs/ landing page, driven by cms.docume
 layout: "templates/docs/docs.njk"
 permalink: "/docs/"
 docNo: "3.14"
+# `key` is an identifier, not a label: the Sanity site pages and Design name
+# "Docs" as their parent, so they nest under this entry in the site map. Change
+# the label with `title`.
 eleventyNavigation:
-  key: Lessons Learned
+  key: Docs
   title: Lessons Learned
   order: 25
 eleventyComputed:
