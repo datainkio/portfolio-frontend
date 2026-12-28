@@ -72,13 +72,15 @@ export const PROCESS_SELECTORS = {
 
 /**
  * Badge (organisms/header/badge.njk): the fixed button that opens the
- * site-map dialog, and the dialog's close button.
+ * site-map dialog, the dialog's close button, and the optional primary nav
+ * strip that follows the badge.
  */
 export const BADGE_SELECTORS = {
   elementAttribute: "data-badge-el",
   toggle: "toggle",
   dialog: "dialog",
   close: "close",
+  links: "links",
 };
 
 export const BUILD_INFO_SELECTORS = {

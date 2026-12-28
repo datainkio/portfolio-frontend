@@ -6,6 +6,7 @@ links:
   - "[icon](../../atoms/icon.md)"
   - "[hanko](../../atoms/hanko/hanko.md)"
   - "[sitemap](../navigation/sitemap.md)"
+  - "[primary-nav](../navigation/primary-nav.md)"
   - "[BadgeManager](../../../js/choreography/managers/BadgeManager/BadgeManager.md)"
 ---
 
@@ -20,7 +21,9 @@ Defines Nunjucks macro: `render`. Replaced the global header on 2026-11-17.
 
 ## Purpose
 
-Site chrome reduced to one control. A `<button>` fixed at the top left shows
+Site chrome reduced to the badge and a nav strip. The [[primary-nav.njk]]
+links (`<nav id="badge-nav">`) sit fixed at the top right while the dialog is
+closed, and appear and hide with the badge. A `<button>` fixed at the top left shows
 the Hanko mark, styled like the old header's home link. It opens a native
 `<dialog>`, full bleed over the graph-paper page background, holding:
 
@@ -35,8 +38,8 @@ Home is reached from the site map, not from the badge.
 ## Role in the System
 
 An **organism** composed of the [[button.njk]], [[icon.njk]] and
-[[hanko.njk]] atoms and the [[sitemap.njk]] and [[build-view.njk]]
-organisms. Rendered by [[base.njk]] and [[home.njk]], outside
+[[hanko.njk]] atoms and the [[sitemap.njk]], [[primary-nav.njk]] and
+[[build-view.njk]] organisms. Rendered by [[base.njk]] and [[home.njk]], outside
 `#page-main-content` so `position: fixed` holds under ScrollSmoother.
 
 ## Params
@@ -44,15 +47,17 @@ organisms. Rendered by [[base.njk]] and [[home.njk]], outside
 | Param           | Type   | Description                                                                 |
 | --------------- | ------ | --------------------------------------------------------------------------- |
 | `logoSvg`       | string | Hanko SVG markup for the badge. Without it the badge shows the text "Home". |
-| `pages`         | array  | `collections.all`, passed to the site map.                                  |
+| `pages`         | array  | `collections.all`, passed to the site map and the nav strip.                |
+| `cms`           | object | CMS document; `navigation[0].headerItems` feed the nav strip.               |
 | `projects`      | array  | `collections.projects`, passed to the site map for the Work industry links. |
-| `currentUrl`    | string | Passed to the site map.                                                     |
+| `currentUrl`    | string | Passed to the site map and the nav strip.                                   |
 | `buildDate`     | Date   | Passed to the build info.                                                   |
 | `buildVersions` | object | Passed to the build info.                                                   |
 
 ## Behaviour
 
-[[BadgeManager.js]] binds to `data-badge-el="toggle" | "dialog" | "close"`.
+[[BadgeManager.js]] binds to `data-badge-el="toggle" | "dialog" | "close" | "links"`.
+The nav strip (`links`) ships `hidden` and is revealed, hidden and shown with the badge.
 It removes `hidden` from the badge (cued by `hero:intro:complete` on home,
 immediately elsewhere), hides it on scroll down and shows it on scroll up,
 opens the dialog and animates the close button in after a 1s delay.
@@ -76,8 +81,9 @@ viewport and scrolls inside (`overflow-y-auto`).
 
 ## Without JavaScript
 
-The badge stays `hidden`: it can't open the dialog without script. The
-footer's primary nav still links every landing page.
+The badge stays `hidden`: it can't open the dialog without script. The nav
+strip stays `hidden` with it. The footer's primary nav still links every
+landing page.
 
 ## Stacking
 

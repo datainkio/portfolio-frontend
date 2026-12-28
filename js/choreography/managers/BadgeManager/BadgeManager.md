@@ -18,6 +18,10 @@ shipped `hidden`), its `<dialog>` (`data-badge-el="dialog"`) and the dialog's
 close button (`data-badge-el="close"`), all resolved through
 `BADGE_SELECTORS`. Disabled when the toggle or dialog is missing.
 
+The optional primary nav strip (`data-badge-el="links"`, shipped `hidden`)
+follows the badge: it is revealed, hidden and shown by the same `gsap` calls,
+reduced-motion branches included. Without it the manager behaves the same.
+
 Renamed from `GlobalHeaderManager` when the badge replaced the global header
 (2026-11-17). The reveal and scroll logic are unchanged.
 
@@ -69,6 +73,6 @@ without a smoother, where the CSS lock alone applies.
 ## Lifecycle
 
 `kill()` removes the cue, the ScrollTrigger and the click/close listeners
-(one `AbortController`), and kills tweens on the badge and close button. If the
+(one `AbortController`), and kills tweens on the badge, the nav strip and the close button. If the
 dialog is open, it resumes the smoother first, since the close handler that
 would have resumed it is gone.

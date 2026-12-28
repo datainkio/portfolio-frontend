@@ -18,7 +18,8 @@ Defines Nunjucks macro: `render`.
 ## Purpose
 
 Renders the site-wide `<footer>`: an optional footer navigation (from the CMS
-navigation record) and the copyright line. Nothing else — the site-global
+navigation record, labelled "Footer navigation" to tell it apart from the
+badge's "Primary navigation" strip) and the copyright line. Nothing else — the site-global
 contact form that used to render here was removed; `params.contact` is still
 accepted by callers (`home.njk` passes `contact: false`) but the macro no
 longer reads it.

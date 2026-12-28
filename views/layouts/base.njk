@@ -14,7 +14,8 @@
 
   {#- HEAD -#}
   {% include "layouts/partials/head/head.njk" %}
-  {% block head %}{% endblock head %}
+  {% block head %}
+  {% endblock head %}
 
   {#- FOOTER -#}
   {%- set footerInFlow = not (smoothScroll or pinFooter) -%}
@@ -29,16 +30,18 @@
     {{ SkipLinks.render() }}
 
     {#- PRELUDE — full-page layers and early scripts that precede the badge (preloader, backgrounds) -#}
-    {% block prelude %}{% endblock prelude %}
+    {% block prelude %}
+    {% endblock prelude %}
 
-    {# BADGE #}
-    {{ Badge.render({ logoSvg: brandLogoSvg, pages: collections.all, projects: collections.projects, currentUrl: page.url, buildDate: buildDate, buildVersions: buildVersions }) }}
+    {# PRIMARY NAVIGATION #}
+    {{ Badge.render({ logoSvg: brandLogoSvg, pages: collections.all, projects: collections.projects, currentUrl: page.url, buildDate: buildDate, buildVersions: buildVersions, cms: cms }) }}
 
     {#- SCROLLSMOOTHER WRAPPER (opt-in) -#}
     {% if smoothScroll %}<div id="page-main">{% endif %}
 
       {#- SIDEBAR BEFORE -#}
-      {% block sidebarBefore %}{% endblock sidebarBefore %}
+      {% block sidebarBefore %}
+      {% endblock sidebarBefore %}
 
       {#- MAIN CONTENT -#}
       {#- layoutMainBaseStyles replaces the default <main> classes; focus:outline-none always stays -#}
@@ -72,7 +75,8 @@
                data-scroll
                data-scroll-sticky
                data-scroll-target="main">
-          {% block sidebarAfter %}{% endblock sidebarAfter %}
+          {% block sidebarAfter %}
+          {% endblock sidebarAfter %}
         </aside>
       {% endif %}
 

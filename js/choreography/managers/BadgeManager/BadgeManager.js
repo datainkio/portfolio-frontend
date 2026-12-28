@@ -24,6 +24,9 @@ export default class BadgeManager {
     this._el = document.querySelector(`[${ATTR}="${SEL.toggle}"]`);
     this._dialog = document.querySelector(`[${ATTR}="${SEL.dialog}"]`);
     this._close = this._dialog?.querySelector(`[${ATTR}="${SEL.close}"]`);
+    this._links = document.querySelector(`[${ATTR}="${SEL.links}"]`);
+    // The elements that reveal, hide and show together.
+    this._targets = [this._el, this._links].filter(Boolean);
     this._bus = bus;
     this._reducedMotionHandler = reducedMotionHandler;
     this._offCue = null;
@@ -142,7 +145,7 @@ export default class BadgeManager {
     const animate = !reduced && Boolean(this._bus);
 
     this._bus?.emit(EVENTS.header.introStart);
-    this._el.classList.remove("hidden");
+    this._targets.forEach((el) => el.classList.remove("hidden"));
 
     // Scroll auto-hide is armed only after the intro, so it can never fire first.
     const onComplete = () => {
@@ -153,13 +156,13 @@ export default class BadgeManager {
     };
 
     if (!animate) {
-      gsap.set(this._el, { yPercent: 0 });
+      gsap.set(this._targets, { yPercent: 0 });
       onComplete();
       return;
     }
 
     gsap.fromTo(
-      this._el,
+      this._targets,
       { yPercent: -100 },
       {
         yPercent: 0,
@@ -188,10 +191,10 @@ export default class BadgeManager {
     if (this._isHidden) return;
     this._isHidden = true;
     if (reduced) {
-      gsap.set(this._el, { yPercent: -100 });
+      gsap.set(this._targets, { yPercent: -100 });
       return;
     }
-    gsap.to(this._el, {
+    gsap.to(this._targets, {
       yPercent: -100,
       duration: motion.duration("base") / 1000,
       ease: motion.ease("exit"),
@@ -203,10 +206,10 @@ export default class BadgeManager {
     if (!this._isHidden) return;
     this._isHidden = false;
     if (reduced) {
-      gsap.set(this._el, { yPercent: 0 });
+      gsap.set(this._targets, { yPercent: 0 });
       return;
     }
-    gsap.to(this._el, {
+    gsap.to(this._targets, {
       yPercent: 0,
       duration: motion.duration("base") / 1000,
       ease: motion.ease("enter"),
@@ -222,7 +225,7 @@ export default class BadgeManager {
     // Aborting the listeners drops the close handler that resumes the smoother.
     if (this._dialog?.open) ScrollSmoother.get()?.paused(false);
     this._listeners.abort();
-    if (this._el) gsap.killTweensOf(this._el);
+    if (this._el) gsap.killTweensOf(this._targets);
     if (this._close) gsap.killTweensOf(this._close);
     this.logger.trace("destroyed");
   }

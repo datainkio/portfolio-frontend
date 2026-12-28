@@ -16,9 +16,10 @@
   {%- set linkStyles = {"item": liClasses, "link": aClasses} -%}
 
   {#- DISPLAY -#}
-  <nav id="primary-nav"
+  <nav id="{{ params.id | default("primary-nav") }}"
        class="{{ params.classes | classes }}"
-       aria-label="Primary navigation">
+       aria-label="{{ params.label | default("Primary navigation") }}"
+       {{ params.attrs | default("") | safe }}>
     {{ main_pages.render({
         items: items,
         currentUrl: params.currentUrl,

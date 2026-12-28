@@ -32,6 +32,9 @@ Classified as a **component** at the atomic **organism** level based on its loca
 | `pages`      | collection                    | eleventyNavigation source, used when neither `items` nor the CMS items exist. |
 | `classes`    | string, variant map, or array | Applied to the `<nav>` through `classes`.                                     |
 | `currentUrl` | string                        | Forwarded to the menu for `aria-current`.                                     |
+| `id`         | string                        | `<nav>` id. Default `"primary-nav"`.                                          |
+| `label`      | string                        | `aria-label`. Default `"Primary navigation"`.                                 |
+| `attrs`      | string                        | Raw extra attributes on the `<nav>`. Default empty.                           |
 
 ## Relationships
 
@@ -39,7 +42,8 @@ Classified as a **component** at the atomic **organism** level based on its loca
   - [[site-title.njk]]
   - [[main-pages.njk]]
 - Likely used by:
-  - Unknown
+  - [[global-footer.njk]]
+  - [[badge.njk]]
 
 ## Notes for Future Maintenance
 

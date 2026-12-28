@@ -3,31 +3,30 @@
 {% import "atoms/hanko/hanko.njk" as Hanko %}
 {% import "organisms/navigation/sitemap.njk" as Sitemap %}
 {% import "organisms/status/build-view/build-view.njk" as BuildInfo %}
+{% import "organisms/navigation/primary-nav.njk" as PrimaryNav %}
 
 {#- STYLES -#}
 
-{#- the badge: fixed top left, hidden until BadgeManager reveals it. It stays
-    hidden with scripting off, since it can't open the dialog; the footer's
-    primary nav still reaches every landing page. -#}
+{#- BADGE
+    The motion strategy calls for the badge to be hidden and fixed top left by default, and revealed by BadgeManager. 
+    It stays hidden when scripting is off. The assumption here is that the footer's primary nav still reaches every landing page. -#}
 {%- set badgeClasses = {
   "base": "hidden fixed top-0 left-0 z-20 size-24 p-2 bg-neutral-900 inner-border text-primary-200 cursor-pointer will-change-transform"
 } -%}
 
-{#- the home link's styling from the retired global header -#}
+{#- PRIMARY NAV STRIP, fixed top right; follows the badge -#}
+{%- set linksClasses = {"base": "hidden fixed top-0 right-0 z-20 p-4 font-display will-change-transform [&_ul]:gap-4"} -%}
+
+{#- LOGO SIZING AND SPACING -#}
 {%- set logoClasses = {"base": "flex justify-center items-center w-full min-w-10 h-full p-2"} -%}
 
-{#- full bleed: overrides the UA dialog's inset sizing, margin and padding -#}
+{#- FULL BLEED DIALOG -#}
 {%- set dialogClasses = {
-  "base": "m-0 size-full max-w-none max-h-none p-0 overflow-y-auto bg-page-graphpaper text-neutral-100 font-display open:flex open:flex-col"
+  "base": "m-0 size-full max-w-none max-h-none p-0 overflow-y-auto bg-page-graphpaper text-neutral-100 font-display",
+  "open": "flex flex-col"
 } -%}
-
-{#- absolute, so the bar sits out of flow and the site map centres in the
-    whole dialog. z-10 + the -z-10 backdrop reproduce the old header's stacking, so
-    the build-info drawer (build-view.njk, -z-20) tucks behind the bar when
-    closed and slides out over the site map when open -#}
 {%- set barClasses = {"base": "absolute inset-x-0 top-0 z-10 flex items-center gap-2 p-2 text-xs text-neutral-500"} -%}
 {%- set barBackdropClasses = {"base": "absolute inset-0 -z-10 pointer-events-none"} -%}
-
 {%- set closeClasses = {"base": "border-none ml-auto p-2 cursor-pointer text-neutral-100"} -%}
 
 {#- DISPLAY -#}
@@ -44,6 +43,8 @@
       {%- endif -%}
     </span>
   {% endcall %}
+
+  {{ PrimaryNav.render({ id: "badge-nav", attrs: 'data-badge-el="links"', classes: linksClasses | classes, cms: params.cms, pages: params.pages, currentUrl: params.currentUrl }) }}
 
   <dialog id="badge-dialog"
           data-badge-el="dialog"
