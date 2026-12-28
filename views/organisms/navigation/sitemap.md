@@ -19,11 +19,13 @@ Defines Nunjucks macro: `render`.
 
 Lists the whole site from the `eleventyNavigation` tree, so it never drifts
 from the pages that exist. A `dataink.io` heading and one list inside
-`<nav aria-label="Site map">`: the root-level entries (`pages | eleventyNavigation`), which are
-home, contact, work and docs, in that order (`order` in each page's
-frontmatter). From `lg` up the list is a two-row grid that fills by column:
-Home and Contact stack in the first column, and each entry with a nested
-list spans both rows, so Work and Docs get a column each. Below `lg` the
+`<nav aria-label="Site map">`. The heading is the link to the home page; on
+the home page it is plain text marked `aria-current="page"`. The list holds
+the root-level entries (`pages | eleventyNavigation`) except home (the entry
+whose `url` is `/`), which are contact, work and docs, in that order (`order`
+in each page's frontmatter). From `lg` up the list is a two-row grid that
+fills by column: Contact sits in the first column, and each entry with a
+nested list spans both rows, so Work and Docs get a column each. Below `lg` the
 entries stack in one column. The `<nav>` sets its own width, padding and
 `my-auto`, which centres it vertically in the badge dialog. About, Posts and User Guide set `hide: true`
 and are skipped. Single posts and projects carry no `eleventyNavigation` key,

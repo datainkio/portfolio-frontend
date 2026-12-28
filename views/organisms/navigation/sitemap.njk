@@ -2,9 +2,10 @@
 
 {#- STYLES -#}
 {% set navClasses = {"base": "max-w-7xl mx-8 my-auto p-6 md:p-12", "lg": "mx-auto"} %}
-{#- Columns: leaf pages (Home, Contact) stack in the first; each entry with a
-    nested list (Work, Docs) spans both rows, so it takes a column of its own.
-    Row one is only as tall as Home, which keeps Contact right beneath it. -#}
+{#- The site title is the link home; the list carries no Home entry -#}
+{%- set titleLinkClasses = {"base": "text-inherit hover:text-primary-100"} -%}
+{#- Columns: the leaf page (Contact) sits in the first; each entry with a
+    nested list (Work, Docs) spans both rows, so it takes a column of its own. -#}
 {%- set subListClasses = {
   "base": "mt-4 grid grid-rows-[auto_1fr] gap-x-8 gap-y-2 [&>li:has(ul)]:row-span-2 [&>li:not(:has(ul))]:pr-12",
   "lg": "grid-flow-col"
@@ -44,7 +45,9 @@
   {%- set industries = (projects | groupBy("industry") | dictsort) if (projects and projects.length) else [] -%}
   {%- set pageEntries = [] -%}
   {%- for entry in pages | eleventyNavigation -%}
-    {%- if entry.key == "work" and industries.length -%}
+    {%- if entry.url == "/" -%}
+      {#- Home: linked from the site title below, not listed -#}
+    {%- elif entry.key == "work" and industries.length -%}
       {%- set industryLinks = [] -%}
       {%- for industryTitle, industryProjects in industries -%}
         {%- set _ = industryLinks.push({ title: industryTitle, url: entry.url ~ "#" ~ (industryTitle | slugify) }) -%}
@@ -62,7 +65,13 @@
       Design's own tree stays in the design sidebar. -#}
   <nav class="{{ navClasses | classes }}" aria-label="Site map">
     <header>
-      <h2>dataink.io</h2>
+      <h2>
+        {%- if params.currentUrl == "/" -%}
+          <span aria-current="page">dataink.io</span>
+        {%- else -%}
+          <a href="/" class="{{ titleLinkClasses | classes }}">dataink.io</a>
+        {%- endif -%}
+      </h2>
     </header>
     {{ MainPages.render({ items: pageEntries, currentUrl: params.currentUrl, classes: subListClasses, styles: pagesStyles }) }}
   </nav>
